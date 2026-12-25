@@ -1,6 +1,6 @@
 /* Diseño heredado de Z.ia-SheepShield */
 :root {
-            --oro:#d4af37;--oro-claro:#e8c84a;--rojo:#C1121F;--negro:#000;--negro-soft:#0d0d0d;
+            --oro:#39ff14;--oro-claro:#7dff63;--rojo:#C1121F;--negro:#000;--negro-soft:#0d0d0d;
             --panel:#111;--panel2:#1a1a1a;--borde:#2a2a2a;--texto:#e0e0e0;--muted:#888;--blanco:#fff;
             --verde:#2ecc71;--azul:#3498db;--naranja:#f39c12;--tr:all .35s cubic-bezier(.4,0,.2,1);
         }
@@ -9,7 +9,7 @@ html{scroll-behavior:smooth}
         body{font-family:'Montserrat',sans-serif;background:var(--negro);color:var(--texto);line-height:1.7;overflow-x:hidden}
         a{text-decoration:none;color:inherit}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2.5rem;background:var(--oro);color:var(--negro);border-radius:8px;transition:var(--tr);border:2px solid var(--oro);cursor:pointer;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-family:inherit}
-        .btn:hover{background:transparent;color:var(--oro);transform:translateY(-3px);box-shadow:0 10px 30px rgba(212,175,55,.3)}
+        .btn:hover{background:transparent;color:var(--oro);transform:translateY(-3px);box-shadow:0 10px 30px rgba(57,255,20,.3)}
         .btn-secondary{background:transparent;color:var(--oro)}
 .btn-secondary:hover{background:var(--oro);color:var(--negro)}
         .btn-danger{background:var(--rojo);color:var(--blanco);border-color:var(--rojo)}

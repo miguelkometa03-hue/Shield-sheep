@@ -4,30 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Shield Sheep - Ropa personalizada de fe. Camisetas, sudaderas y accesorios con símbolos hebreos.">
-<meta name="theme-color" content="#d4af37">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:">
+<meta name="theme-color" content="#39ff14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; media-src https:">
 <title>Shield Sheep | Wear Your Faith</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/store.css"><link rel="stylesheet" href="css/product.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/store.css"><link rel="stylesheet" href="css/product.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/marca.css">
 </head>
 <body>
 <div class="telon" id="telon" aria-hidden="true"><span></span></div>
 
 <header class="store-header"><div class="header-wrapper">
-  <a class="logo" href="#inicio">🐑 Shield Sheep</a>
+  <button class="hamburguesa" id="abrirMenu" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a class="logo" href="#inicio" data-logo>🐑 Shield Sheep</a>
   <nav class="tabs" id="tabs" aria-label="Secciones"><i class="pildora" aria-hidden="true"></i>
     <a href="#inicio" data-tab="inicio"><b aria-hidden="true">א</b>Inicio</a>
     <a href="#tienda" data-tab="tienda"><b aria-hidden="true">ב</b>Tienda</a>
     <a href="#disena" data-tab="disena"><b aria-hidden="true">ש</b>Diseña</a>
     <a href="#socios" data-tab="socios"><b aria-hidden="true">✡</b>Socios</a>
   </nav>
-  <div class="header-actions"><button class="cart-btn" id="abrirCarrito" aria-label="Abrir carrito">🛒 <span id="contador">0</span></button></div>
+  <div class="header-actions"><input type="search" class="search-bar" id="buscar" placeholder="Buscar..." aria-label="Buscar productos"><button class="cart-btn" id="abrirCarrito" aria-label="Abrir carrito">🛒 <span id="contador">0</span></button></div>
 </div></header>
 
+<div class="intro" id="intro" hidden><div><span data-logo>🐑 Shield Sheep</span><p>Wear Your Faith</p></div></div>
+<div class="velo-menu" id="veloMenu"></div>
+<aside class="menu" id="menu" aria-label="Menú">
+  <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#disena">Diseña tu prenda</a><a href="#socios">Socios</a>
+  <h4>Categorías</h4><div id="menuCategorias"></div>
+  <h4>Síguenos</h4><div class="social-links" data-redes></div>
+</aside>
+<a class="wa" href="https://wa.me/573505424345" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><i class="fab fa-whatsapp"></i></a>
 <main>
 <div class="view" data-view="inicio">
-  <div class="hero"><div class="hero-letras" aria-hidden="true"><span>א</span><span>ש</span><span>ל</span><span>י</span></div>
+  <div class="hero"><div class="fondo" id="fondo" aria-hidden="true"></div><div class="hero-letras" aria-hidden="true"><span>א</span><span>ש</span><span>ל</span><span>י</span></div>
     <div class="hero-content"><h1>SHIELD SHEEP</h1><p>Wear Your Faith</p><p class="hero-subtitle">Ropa Premium Personalizada basada en Símbolos Hebreos y de Fe Antigua</p>
     <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap"><a href="#tienda" class="btn"><i class="fas fa-shopping-bag"></i> Ver Colección</a><a href="#disena" class="btn btn-secondary">Diseña la tuya</a></div></div></div>
   <section><div class="container"><h2 class="section-title">Nuestras Categorías</h2><p class="section-subtitle">Explora nuestra selección de productos diseñados con fe y calidad</p><div class="categories-grid" id="categorias"></div></div></section>
@@ -35,7 +44,6 @@
 </div>
 
 <div class="view" data-view="tienda"><section><div class="container"><h2 class="section-title">Nuestra Armadura</h2><p class="section-subtitle">Productos seleccionados con cuidado para reflejar tu fe</p>
-  <p style="text-align:center;margin-bottom:2rem"><input type="search" class="search-bar" id="buscar" placeholder="Buscar productos..." aria-label="Buscar productos"></p>
   <div class="products-grid" id="productos"></div></div></section></div>
 
 <div class="view" data-view="producto"><div id="detalle"></div></div>
@@ -61,7 +69,7 @@
 <footer><div class="container"><div class="footer-content">
   <div class="footer-section"><h4>Sobre Shield Sheep</h4><p style="color:var(--muted)">Especialistas en ropa personalizada ubicados en Bogotá, Colombia.</p></div>
   <div class="footer-section"><h4>Contacto</h4><a href="tel:+573505424345">📱 +57 350 5424345</a><a href="mailto:info@shieldsheep.com">📧 info@shieldsheep.com</a><p style="color:var(--muted)">📍 Bogotá, Colombia</p></div>
-</div><div class="footer-bottom"><div class="social-links"><a href="https://wa.me/573505424345" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a><a href="https://instagram.com/sheepshield" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a href="https://tiktok.com/@sheepshield" aria-label="TikTok" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a></div><p>© 2026 Shield Sheep | Todos los derechos reservados</p></div></div></footer>
+</div><div class="footer-bottom"><div class="social-links" data-redes></div><p>© 2026 Shield Sheep | Todos los derechos reservados</p></div></div></footer>
 
 <div class="cart-overlay" id="velo"></div>
 <aside id="cart-sidebar" aria-label="Carrito">
@@ -70,6 +78,6 @@
   <p id="carritoTotal" style="text-align:center;color:var(--oro);font-size:1.4rem;font-weight:700;padding:1rem 0">Total: $0</p>
   <button class="btn-submit" id="pagar"><i class="fab fa-whatsapp"></i> Finalizar por WhatsApp</button>
 </aside>
-<script src="js/util.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/product.js"></script><script src="js/design.js"></script><script src="js/router.js"></script><script src="js/main.js"></script>
+<script src="js/util.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/product.js"></script><script src="js/design.js"></script><script src="js/marca.js"></script><script src="js/router.js"></script><script src="js/main.js"></script>
 </body>
 </html>

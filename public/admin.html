@@ -17,6 +17,7 @@
   <aside class="sidebar"><div class="sidebar-logo"><h2>🐑 ADMIN</h2></div><ul class="sidebar-menu">
     <li><a data-seccion="products" class="active"><i class="fas fa-box"></i> Productos</a></li>
     <li><a data-seccion="profit-lab"><i class="fas fa-flask"></i> Rentabilidad</a></li>
+    <li><a data-seccion="ajustes"><i class="fas fa-palette"></i> Marca</a></li>
     <li><a data-seccion="publish"><i class="fas fa-code-branch"></i> Publicar</a></li>
     <li><a href="./"><i class="fas fa-store"></i> Tienda</a></li></ul></aside>
   <main class="main-content">
@@ -177,6 +178,10 @@
                 </div>
             </div>
         </section>
+    <section class="content-section" id="section-ajustes"><div class="header-admin"><h1>Marca</h1></div>
+      <div class="form-container"><div class="form-group-admin"><label for="a-logo">Logo (enlace https de Cloudinary o Cloudflare)</label><input type="url" id="a-logo" placeholder="https://..."></div>
+      <div class="form-group-admin"><label for="a-color">Color de acento</label><input type="color" id="a-color"></div>
+      <div class="form-group-admin"><label for="a-videos">Videos de portada (un enlace .mp4 por línea)</label><textarea id="a-videos" rows="4"></textarea></div><div class="form-group-admin"><label for="a-instagram">Instagram (enlace)</label><input type="url" id="a-instagram" placeholder="https://..."></div><div class="form-group-admin"><label for="a-tiktok">Tiktok (enlace)</label><input type="url" id="a-tiktok" placeholder="https://..."></div><div class="form-group-admin"><label for="a-facebook">Facebook (enlace)</label><input type="url" id="a-facebook" placeholder="https://..."></div><div class="form-group-admin"><label for="a-youtube">Youtube (enlace)</label><input type="url" id="a-youtube" placeholder="https://..."></div></div></section>
     <section class="content-section" id="section-publish"><div class="header-admin"><h1>Publicar</h1></div>
       <div class="form-container"><p id="resumen"></p>
         <div class="form-group-admin" style="margin:1.5rem 0"><label for="mensaje">¿Qué cambiaste?</label><input id="mensaje" maxlength="100" placeholder="Ej: nuevo precio de la gorra"></div>
@@ -192,6 +197,6 @@
     <div class="form-group-admin"><label for="f-imagen">Enlace de la imagen (Cloudinary o Cloudflare)</label><input type="url" id="f-imagen" required pattern="https://.*"></div>
     <div style="display:flex;gap:1rem;margin-top:1.5rem"><button class="btn-submit">Guardar en borrador</button><button type="button" class="btn btn-secondary" id="cancelar">Cancelar</button></div>
   </form></div></div>
-<script src="js/util.js"></script><script src="js/admin/productos.js"></script><script src="js/admin/rentabilidad.js"></script><script src="js/admin/publicar.js"></script><script src="js/admin/main.js"></script>
+<script src="js/util.js"></script><script src="js/admin/productos.js"></script><script src="js/admin/rentabilidad.js"></script><script src="js/admin/ajustes.js"></script><script src="js/admin/publicar.js"></script><script src="js/admin/main.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ $('#entrar').addEventListener('submit', async e => {
     clave = $('#clave').value;
     try {
         await api('entrar');
+        await cargarAjustes();
         await cargarCatalogo();
         $('#acceso').style.display = 'none';
         $('#panel').classList.add('active');

@@ -1,6 +1,6 @@
 /* Telón entre secciones */
 .telon{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#000 40%,#2a0508);pointer-events:none;visibility:hidden;clip-path:inset(0 100% 0 0)}
-.telon span{font-family:'EB Garamond',serif;font-size:min(45vw,14rem);color:var(--oro);text-shadow:0 0 60px rgba(212,175,55,.6)}
+.telon span{font-family:'EB Garamond',serif;font-size:min(45vw,14rem);color:var(--oro);text-shadow:0 0 60px rgba(57,255,20,.6)}
 .telon.activo{visibility:visible;pointer-events:auto;animation:telon .9s cubic-bezier(.7,0,.2,1) both}
 .telon.atras{animation-name:telon-atras}
 .telon.activo span{animation:letra .9s ease both}
@@ -37,7 +37,7 @@
 .opcion{background:var(--panel2);border:2px solid var(--borde);border-radius:12px;color:var(--texto);padding:.8rem .4rem;cursor:pointer;font-family:inherit;font-size:.75rem;transition:transform .25s,border-color .25s}
 .opcion b{display:block;font-family:'EB Garamond',serif;font-size:1.9rem;color:var(--oro)}
 .opcion i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto .4rem;border:1px solid #555}
-.opcion:hover{transform:translateY(-4px) rotate(-2deg)}.opcion.elegida{border-color:var(--oro);background:rgba(212,175,55,.18);animation:salto .4s}
+.opcion:hover{transform:translateY(-4px) rotate(-2deg)}.opcion.elegida{border-color:var(--oro);background:rgba(57,255,20,.18);animation:salto .4s}
 
 @media(max-width:768px){
  .store-header{padding:.8rem 1rem}.store-header .logo{font-size:1.2rem}.store-header .search-bar{width:130px}

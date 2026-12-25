@@ -31,7 +31,7 @@ function navegar() {
     turno.forEach(clearTimeout); turno = [];
     const telon = $('#telon');
     telon.classList.remove('activo', 'atras');
-    if (vistaActual === null || sinMovimiento()) mostrarVista(ruta);
+    if (vistaActual === null || sinMovimiento() || document.activeElement === $('#buscar')) mostrarVista(ruta);
     else {
         $('span', telon).textContent = RUTAS[ruta.vista];
         void telon.offsetWidth; // reinicia la animación

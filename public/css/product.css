@@ -9,12 +9,12 @@
 .thumb:hover,.thumb.active{border-color:var(--oro)}
 .thumb img{width:100%;height:100%;object-fit:cover}
         .info-col{padding-left:3rem}
-.product-category-tag{display:inline-block;background:rgba(212,175,55,.12);color:var(--oro);border:1px solid rgba(212,175,55,.3);padding:.35rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;text-transform:uppercase;margin-bottom:1rem}
+.product-category-tag{display:inline-block;background:rgba(57,255,20,.12);color:var(--oro);border:1px solid rgba(57,255,20,.3);padding:.35rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;text-transform:uppercase;margin-bottom:1rem}
 .product-title{font-family:'Cinzel',serif;font-size:2.4rem;color:var(--blanco);line-height:1.15;margin-bottom:.8rem}
 .price-main{font-size:2.2rem;font-weight:700;color:var(--oro);font-family:'Cinzel',serif}
         .talla-grid{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .talla-opt{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:transparent;border:2px solid var(--borde);border-radius:8px;color:var(--texto);font-weight:700;cursor:pointer;transition:var(--tr);font-family:inherit}
-.talla-opt:hover,.talla-opt.selected{border-color:var(--oro);color:var(--oro);background:rgba(212,175,55,.15)}
+.talla-opt:hover,.talla-opt.selected{border-color:var(--oro);color:var(--oro);background:rgba(57,255,20,.15)}
         .qty-ctrl{display:flex;border:2px solid var(--borde);border-radius:8px;overflow:hidden}
 .qty-btn{background:var(--panel);border:none;color:var(--texto);width:40px;height:44px;font-size:1.2rem;cursor:pointer;transition:var(--tr)}
 .qty-btn:hover{background:var(--oro);color:var(--negro)}

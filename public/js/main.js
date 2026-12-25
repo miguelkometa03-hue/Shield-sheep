@@ -10,6 +10,10 @@ async function iniciar() {
         aviso('No se pudo cargar el catálogo', 'error');
     }
     pintarCategorias();
+    const ajustes = await fetch('data/ajustes.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+    aplicarMarca(ajustes);
+    iniciarMenu();
+    intro();
     pintarProductos();
     revelar();
     addEventListener('hashchange', navegar);
