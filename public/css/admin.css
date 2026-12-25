@@ -1,0 +1,64 @@
+/* Diseño heredado de Z.ia-SheepShield */
+#view-admin{min-height:100vh;background:var(--negro)}
+        .login-container{display:flex;height:100vh;background:linear-gradient(135deg,#000,#1a1a1a);position:relative;overflow:hidden}
+.login-box{position:relative;z-index:2;width:100%;max-width:450px;margin:auto;padding:3rem;background:rgba(18,18,18,.9);border:2px solid var(--oro);border-radius:15px;box-shadow:0 20px 60px rgba(212,175,55,.2);animation:fadeInUp .6s ease-out}
+.login-header{text-align:center;margin-bottom:2.5rem}
+.login-header h1{font-family:'Cinzel',serif;font-size:2.2rem;color:var(--oro)}
+.login-icon{font-size:3rem;color:var(--oro);margin-bottom:1rem}
+        .form-group{margin-bottom:1.8rem}
+.form-group label{display:block;margin-bottom:.8rem;color:var(--texto);font-weight:600;font-size:.95rem;text-transform:uppercase}
+.form-group input{width:100%;padding:1rem;background:rgba(255,255,255,.05);border:2px solid #333;border-radius:8px;color:var(--blanco);font-size:1rem;transition:var(--tr);font-family:inherit}
+.form-group input:focus{outline:none;border-color:var(--oro);box-shadow:0 0 20px rgba(212,175,55,.2)}
+        .login-btn{width:100%;padding:1.1rem;background:var(--oro);color:var(--negro);border:2px solid var(--oro);border-radius:8px;font-weight:700;font-size:1rem;text-transform:uppercase;cursor:pointer;transition:var(--tr);font-family:inherit}
+.login-btn:hover:not(:disabled){background:transparent;color:var(--oro)}
+.login-btn:disabled{opacity:.4;cursor:not-allowed}
+        .admin-container{display:none;width:100%}
+.admin-container.active{display:flex}
+        .sidebar{width:260px;background:linear-gradient(180deg,#1a1a1a,#000);border-right:2px solid var(--oro);padding:2rem 0;position:fixed;height:100vh;overflow-y:auto;z-index:100;transition:var(--tr)}
+.sidebar-logo{text-align:center;margin-bottom:2rem}
+.sidebar-logo h2{font-family:'Cinzel',serif;color:var(--oro)}
+.sidebar-menu{list-style:none}
+.sidebar-menu a{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;color:var(--muted);transition:var(--tr);border-left:3px solid transparent;cursor:pointer}
+.sidebar-menu a:hover,.sidebar-menu a.active{background:rgba(212,175,55,.1);color:var(--oro);border-left-color:var(--oro)}
+.sidebar-menu i{font-size:1.1rem;width:22px}
+        .main-content{margin-left:260px;flex:1;padding:2rem;min-width:0}
+.header-admin{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:2px solid #333}
+.header-admin h1{font-family:'Cinzel',serif;font-size:2rem;color:var(--oro)}
+        .content-section{display:none}
+.content-section.active{display:block;animation:fadeIn .3s ease-out}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2.5rem}
+.stat-card{background:linear-gradient(135deg,#1a1a1a,#222);border:2px solid #333;border-radius:12px;padding:1.8rem;text-align:center;transition:var(--tr)}
+.stat-card:hover{border-color:var(--oro);transform:translateY(-3px)}
+.stat-number{font-size:2rem;color:var(--oro);font-weight:700;margin:.5rem 0}
+.stat-label{color:var(--muted);font-size:.85rem;text-transform:uppercase}
+        .products-grid-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem}
+.product-item{background:linear-gradient(135deg,#1a1a1a,#222);border:2px solid #333;border-radius:12px;overflow:hidden;transition:var(--tr)}
+.product-item:hover{border-color:var(--oro);transform:translateY(-4px)}
+.product-img-admin{width:100%;height:200px;object-fit:cover;background:#111}
+.product-details{padding:1.2rem}
+.product-details h3{color:var(--oro);font-size:1rem}
+.product-price-admin{color:var(--verde);font-weight:700;font-size:1.2rem;margin:.5rem 0}
+.product-meta{color:var(--muted);font-size:.82rem;margin-bottom:1rem}
+.product-actions{display:flex;gap:.7rem}
+        .btn-edit,.btn-delete{flex:1;padding:.6rem;border:none;border-radius:6px;cursor:pointer;font-weight:600;text-transform:uppercase;font-size:.78rem;transition:var(--tr);font-family:inherit}
+.btn-edit{background:var(--azul);color:var(--blanco)}
+.btn-edit:hover{background:transparent;color:var(--azul)}
+.btn-delete{background:var(--rojo);color:var(--blanco)}
+.btn-delete:hover{background:transparent;color:var(--rojo)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.form-group-admin{display:flex;flex-direction:column}
+.form-group-admin label{margin-bottom:.7rem;color:var(--texto);font-weight:600;font-size:.88rem;text-transform:uppercase}
+.form-group-admin input,.form-group-admin textarea,.form-group-admin select{padding:.9rem;background:rgba(255,255,255,.05);border:2px solid #333;border-radius:8px;color:var(--blanco);font-size:.95rem;font-family:inherit;transition:var(--tr)}
+.form-group-admin input:focus,.form-group-admin textarea:focus,.form-group-admin select:focus{outline:none;border-color:var(--oro)}
+        .form-container{background:linear-gradient(135deg,#1a1a1a,#222);border:2px solid var(--oro);border-radius:12px;padding:2rem;max-width:700px;margin-bottom:2rem}
+        .btn-submit{width:100%;padding:1rem;background:var(--oro);color:var(--negro);border:2px solid var(--oro);border-radius:8px;font-weight:700;cursor:pointer;text-transform:uppercase;font-size:.95rem;transition:var(--tr);font-family:inherit}
+.btn-submit:hover{background:transparent;color:var(--oro)}
+.products-grid-admin img{width:100%;height:200px;object-fit:cover}
+@media(max-width:768px){
+ .sidebar{left:0;right:0;top:auto;bottom:0;width:100%;height:auto;padding:0;border-right:0;border-top:2px solid var(--oro)}
+ .sidebar-logo{display:none}.sidebar-menu{display:flex}.sidebar-menu li{flex:1}.sidebar-menu a{flex-direction:column;gap:.2rem;padding:.7rem .2rem;font-size:.7rem;border-left:0}
+ .main-content{margin-left:0;padding:1rem 1rem 90px}
+}
+@media(max-width:768px){#section-profit-lab [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}#section-profit-lab>*,#section-profit-lab .form-container{min-width:0;padding-left:1rem;padding-right:1rem}#section-profit-lab h2{font-size:1.3rem!important}.main-content{min-width:0;overflow-x:clip}.admin-container input{min-width:0;width:100%}}

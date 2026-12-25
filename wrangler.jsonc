@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sheepshield01",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-19",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": { "GITHUB_REPO": "miguelkometa03-hue/shield-sheep", "GITHUB_BASE": "main" }
+}

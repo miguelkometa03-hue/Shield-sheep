@@ -1,0 +1,31 @@
+/* Diseño heredado de Z.ia-SheepShield */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:3000;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.active{display:flex}
+        .modal{background:#1a1a1a;border:2px solid var(--oro);border-radius:12px;padding:2rem;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;animation:fadeInUp .3s ease-out}
+        #cart-sidebar{position:fixed;right:-420px;top:0;width:400px;height:100vh;background:linear-gradient(180deg,#1a1a1a,#000);z-index:2000;padding:2rem;box-shadow:-10px 0 40px rgba(0,0,0,.9);transition:var(--tr);display:flex;flex-direction:column;border-left:3px solid var(--oro);overflow-y:auto}
+#cart-sidebar.active{right:0}
+        .cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1999}
+.cart-overlay.active{display:block}
+        .toast{position:fixed;bottom:2rem;right:2rem;padding:1.2rem 2rem;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:5000;max-width:350px;font-weight:600;animation:slideInR .3s ease-out}
+.toast.success{background:var(--verde);color:#fff}
+.toast.warning{background:var(--naranja);color:#fff}
+.toast.error{background:var(--rojo);color:#fff}
+        @keyframes slideInR{from{opacity:0;transform:translateX(100px)}
+to{opacity:1;transform:translateX(0)}}
+@keyframes slideOutR{from{opacity:1;transform:translateX(0)}
+to{opacity:0;transform:translateX(100px)}}
+@media(max-width:1024px){.product-layout{grid-template-columns:1fr}
+.info-col{padding-left:0;padding-top:2rem}
+.historia-body{grid-template-columns:1fr}
+.sidebar{width:220px}
+.main-content{margin-left:220px}}
+        @media(max-width:768px){.store-nav{display:none}
+.hero-content h1{font-size:2rem}
+.products-grid,.categories-grid,.testimonials-grid{grid-template-columns:1fr}
+#cart-sidebar{width:100%;right:-100%}
+.sidebar{position:fixed;left:-270px;z-index:200}
+.sidebar.mobile-open{left:0}
+.main-content{margin-left:0}
+.form-row{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:1fr 1fr}
+.products-grid-admin{grid-template-columns:1fr}}
