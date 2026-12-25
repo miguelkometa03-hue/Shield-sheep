@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:">
+<title>Shield Sheep | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/store.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="login-container" id="acceso"><div class="login-box"><div class="login-header"><div class="login-icon">🐑</div><h1>Shield Sheep</h1><p style="color:var(--muted)">Panel Administrativo</p></div>
+  <form id="entrar"><div class="form-group"><label for="clave">Contraseña</label><input type="password" id="clave" required autocomplete="current-password"></div><button class="login-btn">Entrar</button></form></div></div>
+<div class="admin-container" id="panel">
+  <aside class="sidebar"><div class="sidebar-logo"><h2>🐑 ADMIN</h2></div><ul class="sidebar-menu">
+    <li><a data-seccion="products" class="active"><i class="fas fa-box"></i> Productos</a></li>
+    <li><a data-seccion="profit-lab"><i class="fas fa-flask"></i> Rentabilidad</a></li>
+    <li><a data-seccion="publish"><i class="fas fa-code-branch"></i> Publicar</a></li>
+    <li><a href="./"><i class="fas fa-store"></i> Tienda</a></li></ul></aside>
+  <main class="main-content">
+    <section class="content-section active" id="section-products">
+      <div class="header-admin"><h1>Productos</h1><button class="btn" id="nuevo"><i class="fas fa-plus"></i> Nuevo</button></div>
+      <div class="products-grid-admin" id="lista"></div></section>
+    <section class="content-section" id="section-profit-lab">
+            <h2 style="color: var(--oro); font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 2rem;">
+                <i class="fas fa-flask" style="margin-right:0.7rem;"></i>Laboratorio de Rentabilidad
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 2rem;">
+
+                <!-- COLUMNA IZQUIERDA: Formulario de costos -->
+                <div class="form-container" style="margin-bottom: 0; max-width: 100%;">
+                    <h2 style="font-size: 1.2rem; border-bottom: 1px solid #333; padding-bottom: 1rem;">
+                        <i class="fas fa-calculator" style="margin-right:0.5rem;color:var(--oro);"></i>
+                        1. Estructura de Costos
+                    </h2>
+
+                    <h3 style="color: var(--texto); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Costos Directos (Por unidad)
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Prenda Base (COP)</label>
+                            <input type="number" id="costoBase" value="15000">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Impresión / Bordado (COP)</label>
+                            <input type="number" id="costoDiseno" value="8000">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Empaque (COP)</label>
+                            <input type="number" id="costoEmpaque" value="2500">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Logística / Envío (COP)</label>
+                            <input type="number" id="costoEnvio" value="10000">
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--texto); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Costos Operativos y Digitales
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Publicidad (CAC estimado)</label>
+                            <input type="number" id="costoAds" value="5000">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Comisión Pasarela / Web (%)</label>
+                            <input type="number" id="costoWeb" value="5" step="0.1">
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--oro); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        ✦ Estrategia de Venta
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label style="color: var(--oro);">Margen de Ganancia Deseado (%)</label>
+                            <input type="number" id="margenDeseado" value="45" style="border-color: var(--oro);">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Unidades a producir (lote)</label>
+                            <input type="number" id="unidadesLote" value="20" min="1">
+                        </div>
+                    </div>
+
+                    <!-- Desglose visual de costos -->
+                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #333;">
+                        <h3 style="color:var(--texto);font-size:0.85rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;">
+                            Desglose de Costos
+                        </h3>
+                        <div id="desgloseCostos" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: Resultados -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+                    <!-- Precio sugerido (tarjeta grande) -->
+                    <div class="stat-card" style="padding: 1.5rem; border-color: var(--verde); text-align:left;">
+                        <div class="stat-label" style="margin-bottom:0.5rem;">
+                            <i class="fas fa-tag" style="margin-right:0.4rem;color:var(--verde);"></i>
+                            Precio de Venta Sugerido al Público
+                        </div>
+                        <div class="stat-number" id="resPrecioSugerido" style="color: var(--verde); font-size: 2.8rem;">$0</div>
+                        <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem;">
+                            Incluye todos los costos y el margen deseado. Redondeado a la centena superior.
+                        </p>
+                    </div>
+
+                    <!-- Costo total y ganancia neta -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="stat-card" style="padding: 1.5rem; text-align:left;">
+                            <div class="stat-label" style="margin-bottom:0.4rem;">
+                                <i class="fas fa-coins" style="margin-right:0.4rem;color:var(--rojo);"></i>
+                                Costo Total Unitario
+                            </div>
+                            <div class="stat-number" id="resCostoTotal" style="font-size: 1.8rem; color: var(--rojo);">$0</div>
+                        </div>
+                        <div class="stat-card" style="padding: 1.5rem; text-align:left;">
+                            <div class="stat-label" style="margin-bottom:0.4rem;">
+                                <i class="fas fa-hand-holding-usd" style="margin-right:0.4rem;color:var(--oro);"></i>
+                                Ganancia Neta (Líquida)
+                            </div>
+                            <div class="stat-number" id="resGananciaNeta" style="font-size: 1.8rem; color: var(--oro);">$0</div>
+                        </div>
+                    </div>
+
+                    <!-- Análisis Comercial -->
+                    <div style="background: linear-gradient(135deg,#1a1a1a,#222); border: 1px solid #444; border-radius: 12px; padding: 1.5rem;">
+                        <h3 style="color: var(--blanco); font-size: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #444; padding-bottom: 0.5rem;">
+                            <i class="fas fa-chart-pie" style="margin-right:0.5rem;color:var(--oro);"></i>
+                            Análisis Comercial
+                        </h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--muted);">Porcentaje de Costos:</span>
+                            <span id="resPorcentajeCostos" style="color: var(--blanco); font-weight: 600;">0%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--muted);">Retorno de Inversión (ROI):</span>
+                            <span id="resROI" style="color: var(--oro); font-weight: 600;">0%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--muted);">Ganancia por Lote:</span>
+                            <span id="resGananciLote" style="color: var(--verde); font-weight: 600;">$0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-top: 0.8rem; border-top: 1px dashed #444;">
+                            <span style="color: var(--muted); font-size: 0.85rem;">Punto de Equilibrio:</span>
+                            <span id="resEquilibrio" style="color: var(--blanco); font-size: 0.85rem; font-weight: 600;">0 unid.</span>
+                        </div>
+                    </div>
+
+                    <!-- Barra visual de rentabilidad -->
+                    <div style="background: linear-gradient(135deg,#1a1a1a,#222); border: 1px solid #444; border-radius: 12px; padding: 1.5rem;">
+                        <h3 style="color: var(--blanco); font-size: 1rem; margin-bottom: 1rem;">
+                            <i class="fas fa-tachometer-alt" style="margin-right:0.5rem;color:var(--oro);"></i>
+                            Medidor de Rentabilidad
+                        </h3>
+                        <div style="background:#111;border-radius:8px;overflow:hidden;height:22px;margin-bottom:0.5rem;">
+                            <div id="barraRentabilidad" style="height:100%;width:0%;background:linear-gradient(90deg,var(--rojo),var(--naranja),var(--verde));transition:width 0.5s ease;border-radius:8px;"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);">
+                            <span>Pérdida</span><span>Equilibrio</span><span>Excelente</span>
+                        </div>
+                        <p id="resEtiquetaRentabilidad" style="text-align:center;margin-top:0.8rem;font-weight:700;font-size:0.9rem;color:var(--oro);"></p>
+                    </div>
+
+                    <!-- Botón aplicar -->
+                    <button class="btn-submit" id="aplicarPrecio" type="button" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+                        <i class="fas fa-save"></i> Aplicar Precio al Catálogo
+                    </button>
+                </div>
+            </div>
+        </section>
+    <section class="content-section" id="section-publish"><div class="header-admin"><h1>Publicar</h1></div>
+      <div class="form-container"><p id="resumen"></p>
+        <div class="form-group-admin" style="margin:1.5rem 0"><label for="mensaje">¿Qué cambiaste?</label><input id="mensaje" maxlength="100" placeholder="Ej: nuevo precio de la gorra"></div>
+        <button class="btn-submit" id="publicar">Enviar pull request</button>
+        <p id="resultado" style="margin-top:1rem"></p>
+        <button class="btn-delete" id="descartar" style="margin-top:1rem;padding:.7rem 1rem">Descartar borrador</button></div></section>
+  </main>
+</div>
+<div class="modal-overlay" id="editor"><div class="modal"><h2 style="color:var(--oro)" id="editorTitulo">Producto</h2>
+  <form id="formulario"><div class="form-group-admin"><label for="f-nombre">Nombre</label><input type="text" id="f-nombre" required></div><div class="form-row"><div class="form-group-admin"><label for="f-precio">Precio (COP)</label><input type="number" id="f-precio" required min="0" step="1"></div><div class="form-group-admin"><label for="f-stock">Stock</label><input type="number" id="f-stock" required min="0" step="1"></div></div>
+    <div class="form-group-admin"><label for="f-categoria">Categoría</label><select id="f-categoria"><option>camisetas</option><option>sudaderas</option><option>gorras</option><option>accesorios</option></select></div>
+    <div class="form-group-admin"><label for="f-etiqueta">Etiqueta</label><input type="text" id="f-etiqueta" maxlength="20"></div><div class="form-group-admin"><label for="f-descripcion">Descripción</label><textarea id="f-descripcion" rows="3"></textarea></div>
+    <div class="form-group-admin"><label for="f-imagen">Enlace de la imagen (Cloudinary o Cloudflare)</label><input type="url" id="f-imagen" required pattern="https://.*"></div>
+    <div style="display:flex;gap:1rem;margin-top:1.5rem"><button class="btn-submit">Guardar en borrador</button><button type="button" class="btn btn-secondary" id="cancelar">Cancelar</button></div>
+  </form></div></div>
+<script src="js/util.js"></script><script src="js/admin/productos.js"></script><script src="js/admin/rentabilidad.js"></script><script src="js/admin/publicar.js"></script><script src="js/admin/main.js"></script>
+</body>
+</html>

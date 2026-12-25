@@ -6,14 +6,12 @@
 
 ## 🏗️ Estructura del proyecto
 
-Sitio estático, sin paso de compilación.
+Sitio estático sin paso de compilación, más una API en Cloudflare Workers. Ver README.md.
 
-- `index.html`, `product.html`, `custom-order.html`, `investors.html`, `admin.html`: solo marcado.
-- `css/main.css`: base compartida. `css/pages/`: un archivo por página.
-- `js/data/catalog.js`: catálogo base (única fuente de productos).
-- `js/shared/`: datos, carrito, pedidos y avisos.
-- `js/home/`, `js/product/`, `js/custom-order/`, `js/investors/`: lógica por página.
-- `js/admin/`: un archivo por pestaña del panel.
+- `public/`: único contenido que se publica (`index.html`, `admin.html`).
+- `public/css/`, `public/js/`: estilos y lógica separados por función; `js/admin/` es el panel.
+- `public/data/productos.json`: única fuente del catálogo.
+- `worker/index.js`: valida el catálogo y abre el pull request.
 - `docs/guia-ui-ux.md`: guía de diseño de referencia.
 
 ---
@@ -35,27 +33,26 @@ Sitio estático, sin paso de compilación.
 
 Para mantener la integridad "Pro Max" del sistema, sigue estas reglas:
 
-1.  **Refactorización**: Nunca dupliques lógica. Si una función se usa en `index` y `admin`, muévela a `js/shared/`.
+1.  **Refactorización**: Nunca dupliques lógica. Si una función se usa en `index` y `admin`, muévela a `public/js/util.js`.
 2.  **Estilos**: Usa variables CSS (`--oro`, `--rojo`) para mantener la coherencia.
-3.  **Seguridad**: La autenticación actual es cliente-side (`localStorage`). Reportar si se requiere migración a Firebase/Backend.
-4.  **Imágenes**: Siempre verifica que las rutas en `js/data/catalog.js` apunten a archivos existentes.
+3.  **Seguridad**: La contraseña y el token son secretos de Cloudflare. Nunca se escriben en el repositorio.
+4.  **Imágenes**: Siempre verifica que los enlaces de `public/data/productos.json` sean `https` y carguen.
 
 ---
 
 ## 🛠️ Funcionalidades Implementadas
 
-- [x] **Gestión de Productos**: CRUD completo desde el panel administrativo.
-- [x] **Simbolismo**: Cada producto incluye una descripción detallada de su significado.
-- [x] **Pedidos Personalizados**: Integración directa con WhatsApp para cotizaciones.
-- [x] **Portal de Inversores**: Sección protegida con clave para aliados estratégicos.
-- [x] **Carrito Pro**: Persistencia en `localStorage` con feedback visual.
+- [x] Catálogo editable desde el panel y publicado por pull request.
+- [x] Ficha de producto con historia del símbolo.
+- [x] Diseño personalizado y carrito con pedido por WhatsApp.
+- [x] Secciones con transiciones animadas.
 
 ---
 
 ## 📈 Roadmap
 
 - [ ] Integración con Pasarela de Pagos (e.g., PayU, MercadoPago).
-- [ ] Backend en Node.js/Firebase para persistencia multi-dispositivo.
+- [ ] Registro de pedidos.
 - [ ] SEO Avanzado para mercado internacional.
 
 ---

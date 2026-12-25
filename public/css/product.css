@@ -1,0 +1,41 @@
+/* Diseño heredado de Z.ia-SheepShield */
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1300px;margin:0 auto;padding:3rem 2rem;align-items:start}
+        .gallery-col{position:sticky;top:90px}
+.main-image-wrap{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--borde);background:var(--panel);aspect-ratio:4/5;cursor:zoom-in}
+.main-image-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.main-image-wrap:hover img{transform:scale(1.05)}
+        .thumbs{display:flex;gap:.75rem;margin-top:1rem}
+.thumb{width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid var(--borde);cursor:pointer;transition:var(--tr)}
+.thumb:hover,.thumb.active{border-color:var(--oro)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+        .info-col{padding-left:3rem}
+.product-category-tag{display:inline-block;background:rgba(212,175,55,.12);color:var(--oro);border:1px solid rgba(212,175,55,.3);padding:.35rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;text-transform:uppercase;margin-bottom:1rem}
+.product-title{font-family:'Cinzel',serif;font-size:2.4rem;color:var(--blanco);line-height:1.15;margin-bottom:.8rem}
+.price-main{font-size:2.2rem;font-weight:700;color:var(--oro);font-family:'Cinzel',serif}
+        .talla-grid{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.talla-opt{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:transparent;border:2px solid var(--borde);border-radius:8px;color:var(--texto);font-weight:700;cursor:pointer;transition:var(--tr);font-family:inherit}
+.talla-opt:hover,.talla-opt.selected{border-color:var(--oro);color:var(--oro);background:rgba(212,175,55,.15)}
+        .qty-ctrl{display:flex;border:2px solid var(--borde);border-radius:8px;overflow:hidden}
+.qty-btn{background:var(--panel);border:none;color:var(--texto);width:40px;height:44px;font-size:1.2rem;cursor:pointer;transition:var(--tr)}
+.qty-btn:hover{background:var(--oro);color:var(--negro)}
+.qty-num{width:50px;height:44px;text-align:center;background:var(--panel2);border:none;color:var(--blanco);font-size:1rem;font-weight:700;font-family:inherit}
+        .btn-add-cart-main{flex:1;padding:1.1rem;background:var(--oro);color:var(--negro);border:2px solid var(--oro);border-radius:10px;font-weight:700;font-size:1rem;text-transform:uppercase;cursor:pointer;transition:var(--tr);font-family:inherit}
+.btn-add-cart-main:hover{background:transparent;color:var(--oro)}
+        .tabs-nav{display:flex;border-bottom:2px solid var(--borde);margin-bottom:0}
+.tab-btn{padding:1rem 2rem;background:transparent;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted);font-weight:600;text-transform:uppercase;cursor:pointer;transition:var(--tr);font-family:inherit}
+.tab-btn:hover{color:var(--oro)}
+.tab-btn.active{color:var(--oro);border-bottom-color:var(--oro)}
+.tab-panel{display:none;padding:3rem 0}
+.tab-panel.active{display:block;animation:fadeInTab .4s ease}
+        @keyframes fadeInTab{from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}}
+        .historia-body{display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:start}
+.historia-text{font-family:'EB Garamond',serif;font-size:1.15rem;line-height:1.95;color:var(--texto)}
+.historia-text blockquote{border-left:4px solid var(--oro);padding-left:1.5rem;margin:2rem 0;font-style:italic;color:var(--oro);font-size:1.2rem}
+        .specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.spec-card{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:1.5rem}
+.spec-card-title{font-family:'Cinzel',serif;color:var(--oro);font-size:.9rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.spec-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--borde);font-size:.87rem}
+.spec-row:last-child{border-bottom:none}
+.spec-key{color:var(--muted)}
+.spec-value{color:var(--texto);font-weight:500}

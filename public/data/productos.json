@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camiseta Classic White",
+    "precio": 35000,
+    "stock": 10,
+    "categoria": "camisetas",
+    "etiqueta": "Bestseller",
+    "descripcion": "100% algodón premium. Corte regular fit, cuello redondo reforzado.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/shirt1_dqq5ko.jpg",
+    "historia": [
+      "La letra Shin (שׁ) es una de las más sagradas del alefato hebreo. Su forma representa la llama trina de la fe: estudio, oración y buenas obras.",
+      "Shield Sheep recuperó este símbolo no como adorno tipográfico sino como declaración."
+    ],
+    "cita": "\"Shema Israel — Escucha, Israel: el Señor es nuestro Dios, el Señor es Uno.\"",
+    "simbolo": "שׁ",
+    "simboloNombre": "Shin — Fuego eterno",
+    "specs": {
+      "Material": "100% Algodón",
+      "Gramaje": "220 g/m²",
+      "Impresión": "Serigrafía 4 tintas",
+      "Corte": "Regular fit"
+    }
+  },
+  {
+    "id": 2,
+    "nombre": "Camiseta Black Faith",
+    "precio": 35000,
+    "stock": 8,
+    "categoria": "camisetas",
+    "etiqueta": "Popular",
+    "descripcion": "Algodón negro premium. Diseño con símbolo hebreo Aleph en serigrafía dorada.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/IMG-20260315-WA0008_wyxuro.jpg",
+    "historia": [
+      "El Aleph (א) es la primera letra del alfabeto hebreo. No produce sonido propio. Es el silencio que precede toda palabra."
+    ],
+    "cita": "",
+    "simbolo": "א",
+    "simboloNombre": "Aleph — El origen",
+    "specs": {
+      "Material": "100% Algodón",
+      "Gramaje": "200 g/m²",
+      "Impresión": "Serigrafía dorada",
+      "Corte": "Cuello en V"
+    }
+  },
+  {
+    "id": 3,
+    "nombre": "Hoodie Shield Premium",
+    "precio": 85000,
+    "stock": 5,
+    "categoria": "sudaderas",
+    "etiqueta": "Premium",
+    "descripcion": "French terry 320g. Logo bordado en hilo dorado.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/shirt3_xqbafk.jpg",
+    "historia": [
+      "La Estrella de David (מגן דוד) es el símbolo más reconocible de la identidad judía."
+    ],
+    "cita": "",
+    "simbolo": "✡",
+    "simboloNombre": "Magen David — Protección",
+    "specs": {
+      "Material": "80% Algodón / 20% Poliéster",
+      "Gramaje": "320 g/m²",
+      "Impresión": "Bordado metálico",
+      "Corte": "Oversized"
+    }
+  },
+  {
+    "id": 4,
+    "nombre": "Gorra Urban Sheep",
+    "precio": 25000,
+    "stock": 12,
+    "categoria": "gorras",
+    "etiqueta": "Nuevo",
+    "descripcion": "100% algodón estructurado. Bordado frontal con símbolo hebreo.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/Cap_hxwqyv.jpg",
+    "historia": [
+      "Cubrir la cabeza es uno de los actos más universales de reverencia religiosa."
+    ],
+    "cita": "",
+    "simbolo": "י",
+    "simboloNombre": "Yod — La mano de Dios",
+    "specs": {
+      "Material": "100% Algodón",
+      "Estructura": "6 paneles",
+      "Impresión": "Bordado computarizado",
+      "Cierre": "Ajustable dorado"
+    }
+  },
+  {
+    "id": 5,
+    "nombre": "Pantalones Deportivos",
+    "precio": 60000,
+    "stock": 7,
+    "categoria": "accesorios",
+    "etiqueta": "",
+    "descripcion": "Elastano y algodón para máxima movilidad. Símbolo hebreo bordado.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/shirt5_o2hyez.jpg",
+    "historia": [
+      "El Lamed (ל) es la letra más alta del alfabeto hebreo, señala al cielo."
+    ],
+    "cita": "",
+    "simbolo": "ל",
+    "simboloNombre": "Lamed — Enseñanza",
+    "specs": {
+      "Material": "65% Algodón / 35% Elastano",
+      "Gramaje": "280 g/m²",
+      "Impresión": "Bordado",
+      "Corte": "Jogger fit"
+    }
+  },
+  {
+    "id": 6,
+    "nombre": "Chaqueta Personalizada",
+    "precio": 95000,
+    "stock": 4,
+    "categoria": "sudaderas",
+    "etiqueta": "-20%",
+    "descripcion": "Exterior resistente al viento, interior forro polar. Diseño personalizable.",
+    "imagen": "https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/shirt4_dbxhdq.jpg",
+    "historia": [
+      "La túnica de muchos colores de José era una declaración de elección y destino."
+    ],
+    "cita": "",
+    "simbolo": "כ",
+    "simboloNombre": "Kaf — La búsqueda",
+    "specs": {
+      "Material": "Poliéster técnico / Polar",
+      "Gramaje": "Exterior 120 g/m²",
+      "Impresión": "Bordado y serigrafía",
+      "Corte": "Regular con capucha"
+    }
+  }
+]

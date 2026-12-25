@@ -1,0 +1,21 @@
+async function iniciar() {
+    iniciarCarrito();
+    iniciarTienda();
+    iniciarDiseno();
+    try {
+        const r = await fetch('data/productos.json', { cache: 'no-cache' });
+        if (!r.ok) throw new Error(r.status);
+        PRODUCTOS = await r.json();
+    } catch {
+        aviso('No se pudo cargar el catálogo', 'error');
+    }
+    pintarCategorias();
+    pintarProductos();
+    revelar();
+    addEventListener('hashchange', navegar);
+    addEventListener('resize', moverPildora);
+    document.fonts.ready.then(moverPildora);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cart-sidebar').classList.contains('active')) alternarCarrito(); });
+    navegar();
+}
+iniciar();
