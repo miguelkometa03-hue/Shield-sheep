@@ -2,1270 +2,695 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-<<<<<<< Shield-sheep
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel | Shield Sheep</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css">
-=======
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Shield Sheep - Panel Administrativo PRO">
+    <meta name="description" content="Shield Sheep - Panel Administrativo">
+    <!-- ✅ CORREGIDO: CSP para admin — más restrictiva que la tienda -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com data:;
+                   img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://via.placeholder.com;
+                   connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;">
+    <!-- ✅ SEGURIDAD: No indexar el admin en buscadores -->
+    <meta name="robots" content="noindex, nofollow">
     <title>Shield Sheep | Panel Administrativo</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
->>>>>>> main
-    <style>
-        :root {
-            --admin-bg: #f4f7f6;
-            --admin-sidebar: #2c3e50;
-            --admin-accent: #3498db;
-        }
 
-        body {
-<<<<<<< Shield-sheep
-            background-color: var(--admin-bg);
-            color: var(--negro);
-=======
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--negro-puro);
-            color: var(--blanco);
-            line-height: 1.6;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        /* Skip link for accessibility */
-        .skip-link {
-            position: absolute;
-            top: -100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--oro);
-            color: var(--negro-puro);
-            padding: 0.8rem 1.5rem;
-            border-radius: 0 0 8px 8px;
-            z-index: 9999;
-            font-weight: 700;
-            text-decoration: none;
-            transition: top 0.2s ease;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-        /* Focus-visible for keyboard navigation */
-        *:focus-visible {
-            outline: 3px solid var(--oro);
-            outline-offset: 2px;
-            border-radius: 2px;
-        }
-
-        button:focus:not(:focus-visible),
-        a:focus:not(:focus-visible),
-        input:focus:not(:focus-visible),
-        select:focus:not(:focus-visible),
-        textarea:focus:not(:focus-visible) {
-            outline: none;
-        }
-
-        /* Reduced motion support */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        /* ==================== LOGIN PAGE ==================== */
-        .login-container {
->>>>>>> main
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            width: 260px;
-            background: var(--admin-sidebar);
-            color: var(--blanco);
-            padding: 2rem 0;
-            position: fixed;
-            height: 100vh;
-            transition: all 0.3s;
-        }
-
-        .sidebar-header {
-            padding: 0 2rem 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .sidebar-header img {
-            width: 60px;
-            filter: invert(1);
-        }
-
-        .nav-links {
-            list-style: none;
-        }
-
-        .nav-links li a {
-            display: flex;
-            align-items: center;
-            padding: 1rem 2rem;
-            color: #bdc3c7;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .nav-links li a:hover, .nav-links li a.active {
-            background: rgba(255,255,255,0.1);
-            color: var(--blanco);
-            border-left: 4px solid var(--dorado);
-        }
-
-        .nav-links i {
-            margin-right: 15px;
-            width: 20px;
-        }
-
-        /* Main Content */
-        .main-content {
-            margin-left: 260px;
-            flex: 1;
-            padding: 2rem;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            background: var(--blanco);
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        /* Dashboard Cards */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: var(--blanco);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            display: flex;
-            align-items: center;
-        }
-
-        .stat-card i {
-            font-size: 2.5rem;
-            margin-right: 1.5rem;
-            color: var(--dorado);
-        }
-
-        .stat-info h4 {
-            color: var(--gris-texto);
-            font-size: 0.9rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .stat-info span {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        /* Sections */
-        .section {
-            background: var(--blanco);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
-            display: none;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid var(--admin-bg);
-            padding-bottom: 1rem;
-        }
-
-        /* Product Grid Admin */
-        .admin-product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .admin-card {
-            background: var(--admin-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--gris-borde);
-        }
-
-        .admin-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .admin-card-content {
-            padding: 1rem;
-        }
-
-        .admin-card-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .admin-card-actions button {
-            flex: 1;
-            padding: 0.5rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-edit { background: var(--dorado); color: var(--negro); }
-        .btn-delete { background: #e74c3c; color: var(--blanco); }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 1rem;
-            text-align: left;
-            border-bottom: 1px solid var(--gris-borde);
-        }
-
-        th { background: var(--admin-bg); }
-
-        /* Form Controls */
-        input, select, textarea {
-            width: 100%;
-            padding: 0.8rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--gris-borde);
-            border-radius: 5px;
-        }
-
-        .btn-primary {
-            background: var(--dorado);
-            color: var(--negro);
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        /* Login Overlay */
-        #loginOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--negro);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-        }
-
-        .login-box {
-            background: var(--blanco);
-            padding: 3rem;
-            border-radius: 15px;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        /* Modals */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-
-        .modal.active { display: flex; }
-
-        .modal-content {
-            background: var(--blanco);
-            padding: 2rem;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .image-preview-container {
-            width: 100%;
-            height: 200px;
-            border: 2px dashed var(--gris-borde);
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-            background: #f9f9f9;
-        }
-
-        .image-preview-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .upload-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.4);
-            color: white;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .image-preview-container:hover .upload-overlay {
-            display: flex;
-        }
-    </style>
+    <!-- ============================================================
+         🎨 ZONA CSS — separar en admin-style.css
+         ============================================================ -->
+    <link rel="stylesheet" href="css/pages/admin.css">
+    <!-- ============================================================
+         FIN ZONA CSS
+         ============================================================ -->
 </head>
 <body>
 
-<<<<<<< Shield-sheep
-    <!-- Login Section -->
-    <div id="loginOverlay">
-        <div class="login-box">
-            <img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&q=80&w=100" alt="Shield Sheep Logo" style="width: 80px; border-radius: 50%; margin-bottom: 1rem;">
-            <h2>Admin Login</h2>
-            <p style="color: var(--gris-texto); margin-bottom: 2rem;">Acceso restringido para personal de Shield Sheep</p>
-            <input type="password" id="adminPassword" placeholder="Contraseña de administrador">
-            <button class="btn-primary" onclick="attemptLogin()" style="width: 100%;">Entrar al Sistema</button>
-        </div>
-    </div>
+<!-- ============================================================
+     🏗️ ZONA HTML — separar en admin.html
+     ============================================================ -->
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&q=80&w=100" alt="Shield Sheep">
-            <h3 style="margin-top: 10px;">Shield Sheep</h3>
-            <p style="font-size: 0.7rem; color: var(--dorado);">SISTEMA DE GESTIÓN v2.0</p>
-=======
-<!-- Skip link for accessibility -->
-<a href="#main-admin" class="skip-link">Ir al contenido principal</a>
-
-<!-- ==================== LOGIN PAGE ==================== -->
+<!-- ==================== LOGIN ==================== -->
 <div class="login-container" id="loginContainer">
     <div class="login-box">
         <div class="login-header">
-            <div class="login-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M18 10a6 6 0 0 1-12 0"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
-            </div>
+            <div class="login-icon">🐑</div>
             <h1>Shield Sheep</h1>
             <p>Panel Administrativo</p>
         </div>
 
-        <div class="error-message" id="errorMessage" role="alert" aria-live="assertive"></div>
+        <!-- ✅ NUEVO: mensaje de bloqueo por intentos -->
+        <div class="lockout-message" id="lockoutMessage">
+            🔒 Demasiados intentos fallidos. Espera
+            <div class="lockout-timer" id="lockoutTimer">30s</div>
+        </div>
 
-        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
             <div class="form-group">
                 <label for="email">Correo Electrónico</label>
-                <input type="email" id="email" placeholder="admin@shieldsheep.com" required
-                       autocomplete="email" aria-required="true">
+                <input type="email" id="email"
+                       placeholder="correo@shieldsheep.com"
+                       autocomplete="email" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Contraseña</label>
-                <input type="password" id="password" placeholder="••••••••" required
-                       autocomplete="current-password" aria-required="true">
+                <input type="password" id="password"
+                       placeholder="••••••••"
+                       autocomplete="current-password" required>
+                <!-- ✅ NUEVO: indicador visual de intentos -->
+                <div class="attempts-indicator" id="attemptsIndicator">
+                    <div class="attempt-dot" id="dot1"></div>
+                    <div class="attempt-dot" id="dot2"></div>
+                    <div class="attempt-dot" id="dot3"></div>
+                    <div class="attempt-dot" id="dot4"></div>
+                    <div class="attempt-dot" id="dot5"></div>
+                </div>
             </div>
 
             <div class="remember-forgot">
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                    <input type="checkbox" id="remember" style="width: auto; cursor: pointer;">
-                    Recuérdame
+                <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;color:var(--gris-texto);font-size:0.9rem;">
+                    <input type="checkbox" id="remember" style="width:auto;cursor:pointer;">
+                    Sesión de 2 horas
                 </label>
-                <a href="#">¿Olvidaste tu contraseña?</a>
+                <!-- ✅ CORREGIDO: acción real para "olvidé contraseña" -->
+                <a href="mailto:info@shieldsheep.com">
+                    ¿Olvidaste tu contraseña?
+                </a>
             </div>
 
-            <button type="submit" class="login-btn">Iniciar Sesión</button>
+            <button type="submit" class="login-btn" id="loginBtn">
+                Iniciar Sesión
+            </button>
+
+            <!-- ✅ ELIMINADO: credenciales en texto visible
+                 NUNCA muestres las contraseñas en el HTML de producción.
+                 Este bloque ha sido removido intencionalmente. -->
         </form>
     </div>
 </div>
 
 <!-- ==================== ADMIN DASHBOARD ==================== -->
 <div class="admin-container" id="adminContainer">
+
+    <!-- Overlay para cerrar sidebar en móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menú administrativo">
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-logo">
-            <h2>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -4px; margin-right: 4px;"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M18 10a6 6 0 0 1-12 0"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
-                ADMIN
-            </h2>
+            <h2>🐑 ADMIN</h2>
+        </div>
+
+        <!-- ✅ NUEVO: indicador de sesión activa con temporizador -->
+        <div class="session-indicator">
+            <span class="dot-verde"></span> Sesión activa
+            <div class="session-timer" id="sessionTimer">Expira en: 2:00:00</div>
         </div>
 
         <ul class="sidebar-menu">
-            <li><a href="#dashboard" onclick="showSection('dashboard', event)" class="active" aria-current="page"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-            <li><a href="#productos" onclick="showSection('products', event)"><i class="fas fa-box"></i> Productos</a></li>
-            <li><a href="#precios" onclick="showSection('prices', event)"><i class="fas fa-tag"></i> Precios</a></li>
-            <li><a href="#imagenes" onclick="showSection('images', event)"><i class="fas fa-image"></i> Imágenes</a></li>
-            <li><a href="#pedidos" onclick="showSection('orders', event)"><i class="fas fa-shopping-cart"></i> Pedidos</a></li>
-            <li><a href="#configuracion" onclick="showSection('settings', event)"><i class="fas fa-cog"></i> Configuración</a></li>
+            <li><a onclick="showSection('dashboard', this)" class="active">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a></li>
+            <li><a onclick="showSection('products', this)">
+                <i class="fas fa-box"></i> Productos
+            </a></li>
+            <li><a onclick="showSection('prices', this)">
+                <i class="fas fa-tag"></i> Precios
+            </a></li>
+            <li><a onclick="showSection('images', this)">
+                <i class="fas fa-image"></i> Imágenes
+            </a></li>
+            <li><a onclick="showSection('orders', this)">
+                <i class="fas fa-shopping-cart"></i> Pedidos
+            </a></li>
+            <li><a onclick="showSection('profit-lab', this)">
+                <i class="fas fa-flask"></i> Lab. Rentabilidad
+            </a></li>
+            <li><a onclick="showSection('settings', this)">
+                <i class="fas fa-cog"></i> Configuración
+            </a></li>
         </ul>
 
         <div class="sidebar-logout">
-            <button class="logout-btn" onclick="handleLogout()" aria-label="Cerrar sesión">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Cerrar Sesión
+            <button class="logout-btn" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
             </button>
->>>>>>> main
         </div>
-        <ul class="nav-links">
-            <li><a href="#" class="active" onclick="switchTab('dashboard', this)"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-            <li><a href="#" onclick="switchTab('productos', this)"><i class="fas fa-box"></i> Productos</a></li>
-            <li><a href="#" onclick="switchTab('precios', this)"><i class="fas fa-tag"></i> Precios</a></li>
-            <li><a href="#" onclick="switchTab('imagenes', this)"><i class="fas fa-image"></i> Imágenes</a></li>
-            <li><a href="#" onclick="switchTab('config', this)"><i class="fas fa-cog"></i> Configuración</a></li>
-            <li style="margin-top: 2rem;"><a href="#" onclick="logout()" style="color: #e74c3c;"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
-        </ul>
     </aside>
 
-<<<<<<< Shield-sheep
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="header">
-            <h2 id="pageTitle">Resumen del Sistema</h2>
-            <div class="user-info">
-                <span>Bienvenido, <strong>Admin</strong></span>
-                <i class="fas fa-user-circle" style="margin-left: 10px; font-size: 1.5rem; color: var(--admin-sidebar);"></i>
-=======
     <!-- MAIN CONTENT -->
-    <main class="main-content" id="main-admin">
-        <!-- HEADER -->
+    <main class="main-content">
+
         <div class="header-admin">
-            <h1>Bienvenido, Administrador</h1>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <!-- ✅ NUEVO: botón hamburguesa que SÍ funciona en móvil -->
+                <button class="hamburger-admin" onclick="toggleSidebar()">☰</button>
+                <h1 id="sectionTitle">Dashboard</h1>
+            </div>
             <div class="admin-user">
-                <span>A</span>
+                <div class="admin-avatar">A</div>
                 <div>
-                    <p style="margin: 0; font-weight: 600;">Admin Shield</p>
-                    <p style="margin: 0; font-size: 0.85rem; color: var(--gris-texto);">Administrador</p>
+                    <p style="margin:0;font-weight:600;font-size:0.9rem;">Admin Shield</p>
+                    <p style="margin:0;font-size:0.8rem;color:var(--gris-texto);">Administrador</p>
                 </div>
->>>>>>> main
             </div>
         </div>
 
-        <!-- Dashboard Section -->
-        <section id="dashboard" class="section active">
-            <div class="dashboard-grid">
+        <!-- ========== DASHBOARD ========== -->
+        <section class="content-section active" id="section-dashboard">
+            <h2 class="section-heading">Dashboard</h2>
+            <div class="stats-grid">
                 <div class="stat-card">
-<<<<<<< Shield-sheep
-                    <i class="fas fa-boxes"></i>
-                    <div class="stat-info">
-                        <h4>Total Productos</h4>
-                        <span id="statTotalProducts">0</span>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-warehouse"></i>
-                    <div class="stat-info">
-                        <h4>Stock Total</h4>
-                        <span id="statTotalStock">0</span>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i>
-                    <div class="stat-info">
-                        <h4>Stock Bajo (< 5)</h4>
-                        <span id="statLowStock">0</span>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-dollar-sign" style="color: #27ae60;"></i>
-                    <div class="stat-info">
-                        <h4>Precio Promedio</h4>
-                        <span id="statAvgPrice">$0</span>
-                    </div>
-=======
-                    <div class="stat-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 16 12 21.01 20.73 16"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                    </div>
-                    <div class="stat-number" id="productCount">0</div>
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number" id="statProductos">0</div>
                     <div class="stat-label">Productos</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    </div>
-                    <div class="stat-number" id="totalRevenue">$0</div>
-                    <div class="stat-label">Ingresos Totales</div>
+                    <div class="stat-icon">💰</div>
+                    <!-- ✅ CORREGIDO: ingresos calculados de pedidos reales, no precio*2 -->
+                    <div class="stat-number" id="statIngresos">$0</div>
+                    <div class="stat-label">Valor catálogo</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                    </div>
-                    <div class="stat-number">145</div>
-                    <div class="stat-label">Pedidos</div>
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-number" id="statPedidos">0</div>
+                    <div class="stat-label">Pedidos registrados</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <div class="stat-number">2.4K</div>
-                    <div class="stat-label">Clientes</div>
->>>>>>> main
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number" id="statStock">0</div>
+                    <div class="stat-label">Unidades en stock</div>
                 </div>
             </div>
 
-            <div style="background: var(--blanco); padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <h3>Acciones Rápidas</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
-                    <button onclick="switchTab('productos', document.querySelector('.nav-links li:nth-child(2) a')); openProductModal();" class="btn-primary" style="background: var(--negro); color: var(--blanco);">+ Nuevo Producto</button>
-                    <button onclick="window.open('index.html', '_blank')" class="btn-primary" style="background: var(--gris-texto); color: var(--blanco);">Ver Sitio Web</button>
+            <!-- ✅ NUEVO: tabla de productos con bajo stock -->
+            <div style="margin-top:1rem;">
+                <h3 style="color:var(--naranja);margin-bottom:1rem;font-size:1rem;text-transform:uppercase;letter-spacing:1px;">
+                    ⚠️ Productos con bajo stock (≤ 3 unidades)
+                </h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTable"></tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <!-- Product Management Section -->
-        <section id="productos" class="section">
-            <div class="section-header">
-                <h3>Inventario de Productos</h3>
-                <button class="btn-primary" onclick="openProductModal()">+ Agregar Producto</button>
-            </div>
-            <div id="productList" class="admin-product-grid">
-                <!-- Products will be rendered here -->
-            </div>
-        </section>
+        <!-- ========== PRODUCTOS ========== -->
+        <section class="content-section" id="section-products">
+            <h2 class="section-heading">Gestión de Productos</h2>
 
-<<<<<<< Shield-sheep
-        <!-- Price Management Section -->
-        <section id="precios" class="section">
-            <div class="section-header">
-                <h3>Actualización Masiva de Precios</h3>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Precio Actual</th>
-                        <th>Nuevo Precio</th>
-                        <th>Acción</th>
-                    </tr>
-                </thead>
-                <tbody id="priceTable">
-                    <!-- Price rows will be rendered here -->
-                </tbody>
-            </table>
-        </section>
-
-        <!-- Image Management Section -->
-        <section id="imagenes" class="section">
-            <div class="section-header">
-                <h3>Gestor de Multimedia</h3>
-            </div>
-            <div style="max-width: 600px; margin: 0 auto; background: var(--admin-bg); padding: 2rem; border-radius: 12px;">
-                <form id="imageUploadForm" onsubmit="handleImageUpload(event)">
-                    <label>1. Selecciona el Producto</label>
-                    <select id="imageProductSelect" required></select>
-
-                    <label>2. Carga la nueva imagen</label>
-                    <div class="image-preview-container">
-                        <img id="imagePreview" src="" alt="Preview">
-                        <label for="imageInput" class="upload-overlay">
-                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem;"></i>
-                            <span>Haz clic para subir</span>
-                        </label>
-=======
-        <!-- ========== IMAGES SECTION ========== -->
-        <section class="content-section" id="images">
-            <h2 style="color: var(--oro); font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 2rem;">Gestión de Imágenes</h2>
-
-            <!-- Quick Cloudinary Paste Section -->
-            <div class="form-container" style="border-color: var(--verde);">
-                <h2 style="display:flex;align-items:center;gap:0.8rem;">
-                    <i class="fas fa-link" style="color:var(--verde);"></i>
-                    Agregar Cloudinary URL Rápido
-                </h2>
-                <p style="color:var(--gris-texto);font-size:0.9rem;margin-bottom:1.5rem;">
-                    Pega un enlace de Cloudinary y asígnalo directamente a un producto existente.
-                </p>
-                <div style="background:rgba(46,204,113,0.06);border:1px solid rgba(46,204,113,0.2);border-radius:8px;padding:1rem;margin-bottom:1.5rem;">
-                    <p style="font-size:0.8rem;color:var(--gris-texto);margin:0;line-height:1.5;">
-                        <i class="fas fa-info-circle" style="color:var(--verde);margin-right:0.4rem;"></i>
-                        Desde Cloudinary: clic derecho en imagen → <strong>"Copy Image Address"</strong>. Recomendado usar <code style="background:#222;padding:2px 6px;border-radius:4px;">f_auto,q_auto</code> en la URL.
-                    </p>
-                </div>
-
-                <form onsubmit="handleQuickCloudinaryUrl(event)">
-                    <div class="form-group-admin">
-                        <label>Selecciona Producto</label>
-                        <select id="quickImageProductSelect" required>
-                            <option value="">-- Selecciona un producto --</option>
-                        </select>
-                    </div>
-                    <div class="form-group-admin" style="margin-top:1.5rem;">
-                        <label>Cloudinary Image URL</label>
-                        <input type="url" id="quickCloudinaryUrl" placeholder="https://res.cloudinary.com/dkfqhyxqo/image/upload/f_auto,q_auto/tu-imagen.jpg" required style="width:100%;padding:0.9rem;background:rgba(255,255,255,0.05);border:2px solid #333;border-radius:8px;color:var(--blanco);font-size:0.88rem;font-family:'Montserrat',sans-serif;transition:var(--transition);">
-                    </div>
-
-                    <div id="quickUrlPreviewContainer" style="margin-top:1rem;display:none;">
-                        <p style="font-size:0.75rem;color:var(--gris-texto);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1px;">Vista previa:</p>
-                        <img id="quickUrlPreview" style="max-width:100%;max-height:200px;border-radius:10px;border:2px solid var(--verde);object-fit:contain;">
-                    </div>
-
-                    <div style="display:flex;gap:1rem;margin-top:1.5rem;">
-                        <button type="button" onclick="previewQuickCloudinaryUrl()" style="flex:1;padding:0.9rem;background:transparent;color:var(--oro);border:2px solid var(--oro);border-radius:8px;font-weight:700;cursor:pointer;text-transform:uppercase;font-size:0.85rem;transition:var(--transition);font-family:'Montserrat',sans-serif;" onmouseover="this.style.background='rgba(212,175,55,0.1)'" onmouseout="this.style.background='transparent'">
-                            <i class="fas fa-eye"></i> Vista Previa
-                        </button>
-                        <button type="submit" class="btn-submit" style="flex:1;">
-                            <i class="fas fa-save"></i> Asignar al Producto
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Existing Upload Section -->
-            <div class="form-container" style="margin-top:2rem;">
-                <h2>Subir Imagen desde Archivo</h2>
-                <form onsubmit="handleImageUpload(event)">
-                    <div class="form-group-admin">
-                        <label>Selecciona Producto</label>
-                        <select id="imageProductSelect" required>
-                            <option value="">-- Selecciona un producto --</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group-admin" style="margin-top: 1.5rem;">
-                        <label>Imagen</label>
-                        <div class="image-upload" onclick="document.getElementById('imageInput').click()">
-                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--oro); margin-bottom: 1rem;"></i>
-                            <p>Arrastra tu imagen aquí o haz click para seleccionar</p>
-                            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Formato: JPG, PNG (Máx 10MB)</p>
-                            <input type="file" id="imageInput" accept="image/*" onchange="previewImage(event)" style="display:none;">
-                        </div>
-                        <img id="imagePreview" class="image-preview" style="display: none;">
->>>>>>> main
-                    </div>
-                    <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="previewImage(event)">
-
-                    <button type="submit" class="btn-primary" style="width: 100%;">Actualizar Imagen del Producto</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- Configuration Section -->
-        <section id="config" class="section">
-            <div class="section-header">
-                <h3>Configuración General</h3>
-            </div>
-            <div style="max-width: 600px;">
-                <form onsubmit="handleSettingsSave(event)">
-                    <h4 style="margin-bottom: 1rem;">Información para Inversores</h4>
-                    <p style="font-size: 0.85rem; color: var(--gris-texto); margin-bottom: 1rem;">Esta información se mostrará a los usuarios que ingresen con la clave de inversor en la web principal.</p>
-                    <label>Texto de Contacto / Info Privada</label>
-                    <textarea id="investorContactInput" rows="4" placeholder="Ej: Contactar a inversion@shieldsheep.com para el pitch deck..."></textarea>
-
-                    <button type="submit" class="btn-primary">Guardar Configuración</button>
-                </form>
-            </div>
-        </section>
-    </main>
-<<<<<<< Shield-sheep
-=======
-</div>
-
-<!-- ==================== PRODUCT MODAL ==================== -->
-<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content" role="document">
-        <div class="modal-header">
-            <h2 id="modalTitle">Nuevo Producto</h2>
-            <button class="modal-close" onclick="closeProductModal()" type="button" aria-label="Cerrar modal">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-        </div>
->>>>>>> main
-
-    <!-- Product Modal -->
-    <div id="productModal" class="modal">
-        <div class="modal-content">
-            <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Nuevo Producto</h2>
-            <form id="productForm" onsubmit="handleProductSubmit(event)">
-                <input type="hidden" id="editingProductId">
-
-                <label>Nombre del Producto *</label>
-                <input type="text" id="productName" required>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                    <div>
-                        <label>Precio (COP) *</label>
-                        <input type="number" id="productPrice" required min="0">
-                    </div>
-                    <div>
-                        <label>Stock Inicial *</label>
-                        <input type="number" id="productStock" required min="0">
-                    </div>
-                </div>
-
-                <label>Categoría *</label>
-                <select id="productCategory" required>
-                    <option value="">-- Selecciona --</option>
-                    <option value="Protección Espiritual">Protección Espiritual</option>
-                    <option value="Textiles Místicos">Textiles Místicos</option>
-                    <option value="Alquimia">Alquimia</option>
-                    <option value="Otros">Otros</option>
+            <!-- ✅ NUEVO: barra de búsqueda y filtro -->
+            <div class="toolbar">
+                <input type="text" class="search-admin" id="searchProducts"
+                       placeholder="🔍 Buscar por nombre, descripción..."
+                       oninput="filterAdminProducts()">
+                <select class="filter-select" id="filterCategory" onchange="filterAdminProducts()">
+                    <option value="">Todas las categorías</option>
+                    <option value="camisetas">Camisetas</option>
+                    <option value="sudaderas">Sudaderas</option>
+                    <option value="accesorios">Accesorios</option>
+                    <option value="gorras">Gorras</option>
                 </select>
+                <button class="btn-new-product" onclick="openProductModal()">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
 
-<<<<<<< Shield-sheep
-                <label>Descripción *</label>
-                <textarea id="productDescription" rows="3" required></textarea>
+            <div class="products-grid-admin" id="productsGrid"></div>
+        </section>
 
-                <label>Imagen del Producto</label>
-                <div class="image-preview-container" style="height: 150px;">
-                    <img id="productImagePreview" src="" alt="">
-                    <label for="productImage" class="upload-overlay">
-                        <i class="fas fa-camera"></i>
-                        <span id="uploadText">Subir foto</span>
-                    </label>
-                </div>
-                <p id="imageHelperText" style="font-size: 0.7rem; color: var(--gris-texto); margin-top: -0.5rem; margin-bottom: 1rem; display: none;">Mantendrás la imagen actual si no seleccionas una nueva.</p>
-                <input type="file" id="productImage" accept="image/*" style="display:none;" onchange="previewProductImage(event)">
-=======
-            <div class="form-group-admin" style="margin-top: 1rem;">
-                <label>Imagen del Producto</label>
+        <!-- ========== PRECIOS ========== -->
+        <section class="content-section" id="section-prices">
+            <h2 class="section-heading">Gestión de Precios</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio actual</th>
+                            <th>Nuevo precio</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceTable"></tbody>
+                </table>
+            </div>
+        </section>
 
-                <!-- Tabs: Cloudinary URL / Upload -->
-                <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
-                    <button type="button" class="tab-btn active" id="tabCloudinary" onclick="switchImageTab('cloudinary')" style="flex:1;padding:0.8rem;background:var(--oro);color:var(--negro-puro);border:2px solid var(--oro);border-radius:8px;font-weight:700;cursor:pointer;text-transform:uppercase;font-size:0.8rem;letter-spacing:1px;transition:var(--transition);font-family:'Montserrat',sans-serif;">
-                        <i class="fas fa-link"></i> Cloudinary URL
-                    </button>
-                    <button type="button" class="tab-btn" id="tabUpload" onclick="switchImageTab('upload')" style="flex:1;padding:0.8rem;background:transparent;color:var(--gris-texto);border:2px solid #333;border-radius:8px;font-weight:700;cursor:pointer;text-transform:uppercase;font-size:0.8rem;letter-spacing:1px;transition:var(--transition);font-family:'Montserrat',sans-serif;">
-                        <i class="fas fa-cloud-upload-alt"></i> Subir Archivo
-                    </button>
-                </div>
-
-                <!-- Cloudinary URL Input -->
-                <div id="cloudinaryInputPanel">
-                    <div class="form-group-admin" style="margin-bottom:0.8rem;">
-                        <label style="font-size:0.75rem;color:var(--muted,#888);text-transform:none;letter-spacing:0;">Pega tu enlace de Cloudinary aquí:</label>
-                        <input type="url" id="productCloudinaryUrl" placeholder="https://res.cloudinary.com/tu-cuenta/image/upload/f_auto,q_auto/imagen.jpg" style="width:100%;padding:0.9rem;background:rgba(255,255,255,0.05);border:2px solid #333;border-radius:8px;color:var(--blanco);font-size:0.88rem;font-family:'Montserrat',sans-serif;transition:var(--transition);">
+        <!-- ========== IMÁGENES ========== -->
+        <section class="content-section" id="section-images">
+            <h2 class="section-heading">Gestión de Imágenes</h2>
+            <div class="form-container">
+                <h2>Actualizar imagen de producto</h2>
+                <form onsubmit="handleImageUpload(event)" id="imageForm">
+                    <div class="form-group-admin">
+                        <label>Selecciona el producto</label>
+                        <select id="imageProductSelect" required>
+                            <option value="">-- Elige un producto --</option>
+                        </select>
                     </div>
-                    <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
-                        <p style="font-size:0.78rem;color:var(--gris-texto);margin:0;line-height:1.5;">
-                            <i class="fas fa-info-circle" style="color:var(--oro);margin-right:0.4rem;"></i>
-                            Tip: En Cloudinary, haz clic derecho en la imagen → <strong>"Copy URL"</strong>. Se recomienda usar <code style="background:#222;padding:2px 6px;border-radius:4px;">f_auto,q_auto</code> para optimización automática.
+
+                    <div class="form-group-admin" style="margin-top:1.5rem;">
+                        <label>Imagen (JPG, PNG — máx. 2MB)</label>
+                        <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--oro);margin-bottom:0.8rem;display:block;"></i>
+                            <p>Haz click para seleccionar una imagen</p>
+                            <p style="font-size:0.8rem;margin-top:0.3rem;">Formato: JPG, PNG (máx. 2MB)</p>
+                            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp"
+                                   onchange="previewImage(event)">
+                        </div>
+                        <img id="imagePreview" class="image-preview-admin">
+                        <!-- ✅ NUEVO: info sobre tamaño de imagen -->
+                        <p id="imageSizeInfo" style="font-size:0.8rem;color:var(--gris-texto);margin-top:0.5rem;"></p>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-submit">Guardar Imagen</button>
+                        <button type="button" class="btn-cancel-form" onclick="resetImageForm()">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========== PEDIDOS ========== -->
+        <section class="content-section" id="section-orders">
+            <h2 class="section-heading">Pedidos Registrados</h2>
+
+            <!-- ✅ NUEVO: botón para añadir pedido manual -->
+            <div class="toolbar" style="margin-bottom:1.5rem;">
+                <button class="btn-new-product" onclick="openOrderModal()">
+                    <i class="fas fa-plus"></i> Registrar Pedido
+                </button>
+                <select class="filter-select" id="filterOrderStatus" onchange="filterOrders()">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="procesando">Procesando</option>
+                    <option value="entregado">Entregado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== CONFIGURACIÓN ========== -->
+        <section class="content-section" id="section-settings">
+            <h2 class="section-heading">Configuración</h2>
+
+            <div class="form-container">
+                <h2>Información de la Tienda</h2>
+                <!-- ✅ CORREGIDO: formulario guarda en sessionStorage y aplica cambios -->
+                <form onsubmit="handleSettingsSave(event)" id="settingsForm">
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Nombre de Tienda</label>
+                            <input type="text" id="settingNombre" value="Shield Sheep" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Email de Contacto</label>
+                            <input type="email" id="settingEmail" value="info@shieldsheep.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Teléfono (WhatsApp)</label>
+                            <input type="tel" id="settingTelefono" value="+573505424345" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>País</label>
+                            <input type="text" id="settingPais" value="Colombia" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group-admin">
+                            <label>Dirección</label>
+                            <input type="text" id="settingDireccion" value="Bogotá, Colombia" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group-admin">
+                            <label>Descripción de la tienda</label>
+                            <textarea id="settingDescripcion">Especialistas en ropa personalizada de alta calidad ubicados en Bogotá.</textarea>
+                        </div>
+                    </div>
+
+                    <!-- ✅ NUEVO: sección cambiar contraseña -->
+                    <div style="border-top:2px solid #333;padding-top:1.5rem;margin-top:1.5rem;">
+                        <h3 style="color:var(--rojo);margin-bottom:1.2rem;font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;">
+                            🔒 Cambiar Contraseña de Acceso
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group-admin">
+                                <label>Nueva contraseña</label>
+                                <input type="password" id="newPassword"
+                                       placeholder="Mínimo 8 caracteres"
+                                       minlength="8" autocomplete="new-password">
+                            </div>
+                            <div class="form-group-admin">
+                                <label>Confirmar contraseña</label>
+                                <input type="password" id="confirmPassword"
+                                       placeholder="Repite la contraseña"
+                                       autocomplete="new-password">
+                            </div>
+                        </div>
+                        <p style="font-size:0.82rem;color:var(--gris-texto);">
+                            Deja en blanco si no deseas cambiar la contraseña.
                         </p>
                     </div>
-                    <button type="button" onclick="previewCloudinaryUrl()" style="width:100%;padding:0.7rem;background:transparent;color:var(--oro);border:2px solid var(--oro);border-radius:8px;font-weight:600;cursor:pointer;font-size:0.85rem;text-transform:uppercase;transition:var(--transition);font-family:'Montserrat',sans-serif;margin-bottom:1rem;" onmouseover="this.style.background='rgba(212,175,55,0.1)'" onmouseout="this.style.background='transparent'">
-                        <i class="fas fa-eye"></i> Vista Previa
-                    </button>
-                </div>
 
-                <!-- Upload File Panel -->
-                <div id="uploadFilePanel" style="display:none;">
-                    <div class="image-upload" onclick="document.getElementById('productImage').click()">
-                        <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--oro);"></i>
-                        <p id="uploadText">Selecciona una imagen</p>
-                        <p style="font-size:0.8rem;color:var(--gris-texto);margin-top:0.5rem;">JPG, PNG, WebP — máx. 5MB</p>
-                        <input type="file" id="productImage" accept="image/*" onchange="previewProductImage(event)" style="display:none;">
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-submit">Guardar Cambios</button>
+                        <button type="reset" class="btn-cancel-form">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========== LABORATORIO DE RENTABILIDAD ========== -->
+        <section class="content-section" id="section-profit-lab">
+            <h2 style="color: var(--oro); font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 2rem;">
+                <i class="fas fa-flask" style="margin-right:0.7rem;"></i>Laboratorio de Rentabilidad
+            </h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+                <!-- COLUMNA IZQUIERDA: Formulario de costos -->
+                <div class="form-container" style="margin-bottom: 0; max-width: 100%;">
+                    <h2 style="font-size: 1.2rem; border-bottom: 1px solid #333; padding-bottom: 1rem;">
+                        <i class="fas fa-calculator" style="margin-right:0.5rem;color:var(--oro);"></i>
+                        1. Estructura de Costos
+                    </h2>
+
+                    <h3 style="color: var(--gris-claro); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Costos Directos (Por unidad)
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Prenda Base (COP)</label>
+                            <input type="number" id="costoBase" value="15000" oninput="calcularRentabilidad()">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Impresión / Bordado (COP)</label>
+                            <input type="number" id="costoDiseno" value="8000" oninput="calcularRentabilidad()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Empaque (COP)</label>
+                            <input type="number" id="costoEmpaque" value="2500" oninput="calcularRentabilidad()">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Logística / Envío (COP)</label>
+                            <input type="number" id="costoEnvio" value="10000" oninput="calcularRentabilidad()">
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--gris-claro); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Costos Operativos y Digitales
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>Publicidad (CAC estimado)</label>
+                            <input type="number" id="costoAds" value="5000" oninput="calcularRentabilidad()">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Comisión Pasarela / Web (%)</label>
+                            <input type="number" id="costoWeb" value="5" step="0.1" oninput="calcularRentabilidad()">
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--oro); font-size: 0.85rem; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        ✦ Estrategia de Venta
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label style="color: var(--oro);">Margen de Ganancia Deseado (%)</label>
+                            <input type="number" id="margenDeseado" value="45" oninput="calcularRentabilidad()" style="border-color: var(--oro);">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Unidades a producir (lote)</label>
+                            <input type="number" id="unidadesLote" value="20" min="1" oninput="calcularRentabilidad()">
+                        </div>
+                    </div>
+
+                    <!-- Desglose visual de costos -->
+                    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #333;">
+                        <h3 style="color:var(--gris-claro);font-size:0.85rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;">
+                            Desglose de Costos
+                        </h3>
+                        <div id="desgloseCostos" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
                     </div>
                 </div>
 
-                <!-- Shared Preview -->
-                <div id="productImagePreviewContainer" style="margin-top:1rem;display:none;">
-                    <p style="font-size:0.75rem;color:var(--gris-texto);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1px;">Vista previa:</p>
-                    <img id="productImagePreview" style="max-width:100%;max-height:250px;border-radius:10px;border:2px solid var(--oro);object-fit:contain;">
-                    <button type="button" onclick="removeProductPreview()" style="margin-top:0.5rem;padding:0.5rem 1rem;background:var(--rojo);color:var(--blanco);border:none;border-radius:6px;font-size:0.8rem;cursor:pointer;font-weight:600;font-family:'Montserrat',sans-serif;transition:var(--transition);" onmouseover="this.style.background='#ff0000'" onmouseout="this.style.background='var(--rojo)'">
-                        <i class="fas fa-trash"></i> Quitar imagen
+                <!-- COLUMNA DERECHA: Resultados -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+                    <!-- Precio sugerido (tarjeta grande) -->
+                    <div class="stat-card" style="padding: 1.5rem; border-color: var(--verde); text-align:left;">
+                        <div class="stat-label" style="margin-bottom:0.5rem;">
+                            <i class="fas fa-tag" style="margin-right:0.4rem;color:var(--verde);"></i>
+                            Precio de Venta Sugerido al Público
+                        </div>
+                        <div class="stat-number" id="resPrecioSugerido" style="color: var(--verde); font-size: 2.8rem;">$0</div>
+                        <p style="color: var(--gris-texto); font-size: 0.85rem; margin-top: 0.5rem;">
+                            Incluye todos los costos y el margen deseado. Redondeado a la centena superior.
+                        </p>
+                    </div>
+
+                    <!-- Costo total y ganancia neta -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="stat-card" style="padding: 1.5rem; text-align:left;">
+                            <div class="stat-label" style="margin-bottom:0.4rem;">
+                                <i class="fas fa-coins" style="margin-right:0.4rem;color:var(--rojo);"></i>
+                                Costo Total Unitario
+                            </div>
+                            <div class="stat-number" id="resCostoTotal" style="font-size: 1.8rem; color: var(--rojo);">$0</div>
+                        </div>
+                        <div class="stat-card" style="padding: 1.5rem; text-align:left;">
+                            <div class="stat-label" style="margin-bottom:0.4rem;">
+                                <i class="fas fa-hand-holding-usd" style="margin-right:0.4rem;color:var(--oro);"></i>
+                                Ganancia Neta (Líquida)
+                            </div>
+                            <div class="stat-number" id="resGananciaNeta" style="font-size: 1.8rem; color: var(--oro);">$0</div>
+                        </div>
+                    </div>
+
+                    <!-- Análisis Comercial -->
+                    <div style="background: linear-gradient(135deg,#1a1a1a,#222); border: 1px solid #444; border-radius: 12px; padding: 1.5rem;">
+                        <h3 style="color: var(--blanco); font-size: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #444; padding-bottom: 0.5rem;">
+                            <i class="fas fa-chart-pie" style="margin-right:0.5rem;color:var(--oro);"></i>
+                            Análisis Comercial
+                        </h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--gris-texto);">Porcentaje de Costos:</span>
+                            <span id="resPorcentajeCostos" style="color: var(--blanco); font-weight: 600;">0%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--gris-texto);">Retorno de Inversión (ROI):</span>
+                            <span id="resROI" style="color: var(--oro); font-weight: 600;">0%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem;">
+                            <span style="color: var(--gris-texto);">Ganancia por Lote:</span>
+                            <span id="resGananciLote" style="color: var(--verde); font-weight: 600;">$0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-top: 0.8rem; border-top: 1px dashed #444;">
+                            <span style="color: var(--gris-texto); font-size: 0.85rem;">Punto de Equilibrio:</span>
+                            <span id="resEquilibrio" style="color: var(--blanco); font-size: 0.85rem; font-weight: 600;">0 unid.</span>
+                        </div>
+                    </div>
+
+                    <!-- Barra visual de rentabilidad -->
+                    <div style="background: linear-gradient(135deg,#1a1a1a,#222); border: 1px solid #444; border-radius: 12px; padding: 1.5rem;">
+                        <h3 style="color: var(--blanco); font-size: 1rem; margin-bottom: 1rem;">
+                            <i class="fas fa-tachometer-alt" style="margin-right:0.5rem;color:var(--oro);"></i>
+                            Medidor de Rentabilidad
+                        </h3>
+                        <div style="background:#111;border-radius:8px;overflow:hidden;height:22px;margin-bottom:0.5rem;">
+                            <div id="barraRentabilidad" style="height:100%;width:0%;background:linear-gradient(90deg,var(--rojo),var(--naranja),var(--verde));transition:width 0.5s ease;border-radius:8px;"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--gris-texto);">
+                            <span>Pérdida</span><span>Equilibrio</span><span>Excelente</span>
+                        </div>
+                        <p id="resEtiquetaRentabilidad" style="text-align:center;margin-top:0.8rem;font-weight:700;font-size:0.9rem;color:var(--oro);"></p>
+                    </div>
+
+                    <!-- Botón aplicar -->
+                    <button class="btn-submit" onclick="aplicarPrecioAlCatalogo()" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+                        <i class="fas fa-save"></i> Aplicar Precio al Catálogo
                     </button>
                 </div>
             </div>
->>>>>>> main
+        </section>
 
-                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                    <button type="button" class="btn-primary" style="background: var(--gris-borde); flex: 1;" onclick="closeProductModal()">Cancelar</button>
-                    <button type="submit" id="productSaveBtn" class="btn-primary" style="flex: 2;">Guardar Producto</button>
+    </main>
+</div>
+
+<!-- ==================== MODAL PRODUCTO ==================== -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Nuevo Producto</h2>
+            <button class="modal-close" onclick="closeProductModal()" type="button">&times;</button>
+        </div>
+
+        <form onsubmit="handleProductSubmit(event)" id="productForm" autocomplete="off">
+            <input type="hidden" id="editingProductId" value="">
+
+            <div class="form-group-admin">
+                <label>Nombre del Producto *</label>
+                <input type="text" id="productName" placeholder="Ej: Camiseta Premium" required maxlength="100">
+            </div>
+
+            <div class="form-group-admin" style="margin-top:1rem;">
+                <label>Descripción *</label>
+                <textarea id="productDescription" placeholder="Describe el producto" required maxlength="500"></textarea>
+            </div>
+
+            <div class="form-row" style="margin-top:1rem;">
+                <div class="form-group-admin">
+                    <label>Precio (COP) *</label>
+                    <input type="number" id="productPrice" placeholder="35000" required min="1000" max="5000000">
                 </div>
-<<<<<<< Shield-sheep
-            </form>
+                <div class="form-group-admin">
+                    <label>Stock *</label>
+                    <input type="number" id="productStock" placeholder="10" required min="0" max="9999">
+                </div>
+            </div>
+
+            <div class="form-group-admin" style="margin-top:1rem;">
+                <label>Categoría *</label>
+                <select id="productCategory" required>
+                    <option value="">-- Elige una categoría --</option>
+                    <option value="camisetas">Camisetas</option>
+                    <option value="sudaderas">Sudaderas</option>
+                    <option value="accesorios">Accesorios</option>
+                    <option value="gorras">Gorras</option>
+                </select>
+            </div>
+
+            <!-- ✅ CORREGIDO: imagen obligatoria solo al crear, opcional al editar -->
+            <div class="form-group-admin" style="margin-top:1rem;">
+                <label>
+                    Imagen <span id="imgRequired" style="color:var(--rojo);">*</span>
+                    <span id="imgOptional" style="color:var(--gris-texto);font-size:0.82rem;display:none;"> (dejar vacío para mantener la actual)</span>
+                </label>
+                <div class="image-upload" onclick="document.getElementById('productImage').click()">
+                    <i class="fas fa-cloud-upload-alt" style="font-size:1.8rem;color:var(--oro);display:block;margin-bottom:0.5rem;"></i>
+                    <p id="uploadText">Selecciona una imagen (JPG, PNG — máx. 2MB)</p>
+                    <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp"
+                           onchange="previewProductImage(event)">
+                </div>
+                <img id="productImagePreview" class="image-preview-admin">
+            </div>
+
+            <div class="form-buttons" style="margin-top:2rem;">
+                <button type="submit" class="btn-submit" id="productSaveBtn">Crear Producto</button>
+                <button type="button" class="btn-cancel-form" onclick="closeProductModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ✅ NUEVO: Modal de confirmación para borrar (reemplaza window.confirm) -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-content confirm-modal-content">
+        <div class="confirm-icon">🗑️</div>
+        <div class="confirm-title">¿Eliminar producto?</div>
+        <div class="confirm-text" id="confirmText">
+            Esta acción no se puede deshacer.
+        </div>
+        <div class="confirm-actions">
+            <button class="btn-confirm-delete" id="confirmDeleteBtn">Sí, eliminar</button>
+            <button class="btn-confirm-cancel" onclick="closeConfirmModal()">Cancelar</button>
         </div>
     </div>
-=======
+</div>
+
+<!-- ✅ NUEVO: Modal para registrar pedidos -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Registrar Pedido</h2>
+            <button class="modal-close" onclick="closeOrderModal()" type="button">&times;</button>
+        </div>
+        <form onsubmit="handleOrderSubmit(event)" autocomplete="off">
+            <div class="form-group-admin">
+                <label>Nombre del Cliente *</label>
+                <input type="text" id="orderClient" placeholder="Ej: María García" required maxlength="100">
             </div>
-        `).join('');
-    }
-
-    function openProductModal() {
-        document.getElementById('modalTitle').textContent = 'Nuevo Producto';
-        document.getElementById('productSaveBtn').textContent = 'Crear Producto';
-        document.getElementById('editingProductId').value = '';
-        document.getElementById('productForm').reset();
-        document.getElementById('productCloudinaryUrl').value = '';
-        document.getElementById('productImagePreviewContainer').style.display = 'none';
-        switchImageTab('cloudinary');
-        document.getElementById('productModal').classList.add('active');
-        setTimeout(() => document.getElementById('productName').focus(), 100);
-    }
-
-    function closeProductModal() {
-        document.getElementById('productModal').classList.remove('active');
-        document.getElementById('productForm').reset();
-    }
-
-    function handleProductSubmit(e) {
-        e.preventDefault();
-
-        const id = document.getElementById('editingProductId').value;
-        const name = document.getElementById('productName').value.trim();
-        const description = document.getElementById('productDescription').value.trim();
-        const price = parseInt(document.getElementById('productPrice').value);
-        const stock = parseInt(document.getElementById('productStock').value);
-        const category = document.getElementById('productCategory').value;
-        const imagePreview = document.getElementById('productImagePreview');
-        const cloudinaryUrl = document.getElementById('productCloudinaryUrl').value.trim();
-
-        // Determine image source: Cloudinary URL takes priority, then uploaded file, then placeholder
-        let image = 'https://via.placeholder.com/400x500?text=Sin+Imagen';
-        if (cloudinaryUrl && cloudinaryUrl.startsWith('https://res.cloudinary.com/')) {
-            image = cloudinaryUrl;
-        } else if (imagePreview.src && imagePreview.style.display !== 'none' && !imagePreview.src.includes('placeholder.com')) {
-            image = imagePreview.src;
-        }
-
-        // Validation
-        if (!name || !description || isNaN(price) || isNaN(stock) || !category) {
-            showToast('⚠️ Completa todos los campos requeridos', 'warning');
-            return;
-        }
-
-        if (price < 0 || stock < 0) {
-            showToast('⚠️ El precio y stock no pueden ser negativos', 'warning');
-            return;
-        }
->>>>>>> main
-
-    <!-- Scripts -->
-    <script src="js/ui.js"></script>
-    <script src="js/products.js"></script>
-    <script src="js/admin.js"></script>
-    <script>
-        // Tab Management
-        function switchTab(tabId, element) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-
-            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            element.classList.add('active');
-
-            const titles = {
-                'dashboard': 'Resumen del Sistema',
-                'productos': 'Gestión de Inventario',
-                'precios': 'Control de Precios',
-                'imagenes': 'Gestión Multimedia',
-                'config': 'Configuración'
-            };
-            document.getElementById('pageTitle').textContent = titles[tabId];
-        }
-
-        // Authentication UI Logic
-        function attemptLogin() {
-            const pass = document.getElementById('adminPassword').value;
-            if (pass === 'SHIELD2026') {
-                sessionStorage.setItem('adminLoggedIn', 'true');
-                document.getElementById('loginOverlay').style.display = 'none';
-                initAdmin();
-                showToast('🚀 Bienvenid@ al sistema', 'success');
-            } else {
-                showToast('❌ Contraseña incorrecta', 'error');
-            }
-        }
-
-<<<<<<< Shield-sheep
-        function logout() {
-            sessionStorage.removeItem('adminLoggedIn');
-            location.reload();
-        }
-
-        // Check login on load
-        if (sessionStorage.getItem('adminLoggedIn') === 'true') {
-            document.getElementById('loginOverlay').style.display = 'none';
-        } else {
-            document.getElementById('loginOverlay').style.display = 'flex';
-=======
-        saveProductos();
-        renderProducts();
-        renderPriceTable();
-        renderImageProductSelect();
-        updateDashboard();
-        closeProductModal();
-    }
-
-    function editProduct(id) {
-        const producto = productos.find(p => p.id === id);
-        if (!producto) return;
-
-        document.getElementById('modalTitle').textContent = 'Editar Producto';
-        document.getElementById('productSaveBtn').textContent = 'Guardar Cambios';
-        document.getElementById('editingProductId').value = id;
-        document.getElementById('productName').value = producto.name;
-        document.getElementById('productDescription').value = producto.description;
-        document.getElementById('productPrice').value = producto.price;
-        document.getElementById('productStock').value = producto.stock;
-        document.getElementById('productCategory').value = producto.category;
-        document.getElementById('productImage').value = '';
-        document.getElementById('productCloudinaryUrl').value = '';
-
-        // Check if image is a Cloudinary URL
-        if (producto.image && producto.image.includes('res.cloudinary.com')) {
-            document.getElementById('productCloudinaryUrl').value = producto.image;
-            document.getElementById('productImagePreview').src = producto.image;
-            document.getElementById('productImagePreviewContainer').style.display = 'block';
-            switchImageTab('cloudinary');
-        } else if (producto.image && !producto.image.includes('placeholder')) {
-            // Local/uploaded image
-            document.getElementById('productImagePreview').src = producto.image;
-            document.getElementById('productImagePreviewContainer').style.display = 'block';
-            switchImageTab('upload');
-        } else {
-            document.getElementById('productImagePreviewContainer').style.display = 'none';
-            switchImageTab('cloudinary');
-        }
-
-        document.getElementById('productModal').classList.add('active');
-        setTimeout(() => document.getElementById('productName').focus(), 100);
-    }
-
-    function deleteProduct(id) {
-        const producto = productos.find(p => p.id === id);
-        if (!producto) return;
-
-        if (confirm(`¿Deseas eliminar "${producto.name}"? Esta acción no se puede deshacer.`)) {
-            productos = productos.filter(p => p.id !== id);
-            saveProductos();
-            renderProducts();
-            renderPriceTable();
-            renderImageProductSelect();
-            updateDashboard();
-            showToast('🗑️ Producto eliminado correctamente', 'success');
-        }
-    }
-
-    function previewProductImage(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        if (file.size > 10 * 1024 * 1024) {
-            showToast('❌ La imagen no debe superar 10MB', 'error');
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            document.getElementById('productImagePreview').src = event.target.result;
-            document.getElementById('productImagePreviewContainer').style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-    }
-
-    // ==================== CLOUDINARY URL HANDLING ====================
-    let currentImageSource = 'cloudinary'; // 'cloudinary' or 'upload'
-
-    function switchImageTab(tab) {
-        currentImageSource = tab;
-        const tabCloudinary = document.getElementById('tabCloudinary');
-        const tabUpload     = document.getElementById('tabUpload');
-        const cloudPanel    = document.getElementById('cloudinaryInputPanel');
-        const uploadPanel   = document.getElementById('uploadFilePanel');
-
-        if (tab === 'cloudinary') {
-            tabCloudinary.style.background    = 'var(--oro)';
-            tabCloudinary.style.color         = 'var(--negro-puro)';
-            tabCloudinary.style.borderColor   = 'var(--oro)';
-            tabUpload.style.background        = 'transparent';
-            tabUpload.style.color             = 'var(--gris-texto)';
-            tabUpload.style.borderColor       = '#333';
-            cloudPanel.style.display          = 'block';
-            uploadPanel.style.display         = 'none';
-        } else {
-            tabUpload.style.background        = 'var(--oro)';
-            tabUpload.style.color             = 'var(--negro-puro)';
-            tabUpload.style.borderColor       = 'var(--oro)';
-            tabCloudinary.style.background    = 'transparent';
-            tabCloudinary.style.color         = 'var(--gris-texto)';
-            tabCloudinary.style.borderColor   = '#333';
-            uploadPanel.style.display         = 'block';
-            cloudPanel.style.display          = 'none';
-        }
-    }
-
-    function previewCloudinaryUrl() {
-        const url = document.getElementById('productCloudinaryUrl').value.trim();
-        if (!url) {
-            showToast('⚠️ Pega un enlace de Cloudinary primero', 'warning');
-            return;
-        }
-
-        // Basic URL validation
-        if (!url.startsWith('https://res.cloudinary.com/')) {
-            showToast('❌ URL no válida. Debe ser de res.cloudinary.com', 'error');
-            return;
-        }
-
-        // Show preview
-        document.getElementById('productImagePreview').src = url;
-        document.getElementById('productImagePreviewContainer').style.display = 'block';
-        showToast('✅ Imagen cargada correctamente', 'success');
-    }
-
-    function removeProductPreview() {
-        document.getElementById('productImagePreview').src = '';
-        document.getElementById('productImagePreviewContainer').style.display = 'none';
-        document.getElementById('productCloudinaryUrl').value = '';
-        document.getElementById('productImage').value = '';
-    }
-
-    // ==================== PRICES ====================
-    function renderPriceTable() {
-        const table = document.getElementById('priceTable');
-        if (productos.length === 0) {
-            table.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--gris-texto);">No hay productos para actualizar precios</td></tr>';
-            return;
-        }
-
-        table.innerHTML = productos.map(p => `
-            <tr>
-                <td><strong>${p.name}</strong></td>
-                <td>$${p.price.toLocaleString('es-CO')}</td>
-                <td>
-                    <input type="number" id="price_${p.id}" min="0" value="${p.price}" onchange="validatePriceInput(${p.id})">
-                </td>
-                <td>
-                    <button type="button" onclick="updatePrice(${p.id})" style="background: var(--verde); color: var(--blanco);">
-                        <i class="fas fa-save"></i> Guardar
-                    </button>
-                </td>
-            </tr>
-        `).join('');
-    }
-
-    function validatePriceInput(id) {
-        const input = document.getElementById('price_' + id);
-        if (input.value < 0) {
-            input.value = 0;
-            showToast('⚠️ El precio no puede ser negativo', 'warning');
-        }
-    }
-
-    function updatePrice(id) {
-        const input = document.getElementById('price_' + id);
-        const newPrice = parseInt(input.value);
-
-        if (isNaN(newPrice) || newPrice < 0) {
-            showToast('⚠️ Ingresa un precio válido', 'warning');
-            return;
-        }
-
-        const producto = productos.find(p => p.id === id);
-        if (!producto) return;
-
-        if (newPrice === producto.price) {
-            showToast('ℹ️ El precio es el mismo', 'info');
-            return;
-        }
-
-        producto.price = newPrice;
-        saveProductos();
-        renderProducts();
-        renderPriceTable();
-        updateDashboard();
-        showToast(`✅ Precio actualizado: $${newPrice.toLocaleString('es-CO')}`, 'success');
-    }
-
-    // ==================== IMAGES ====================
-    function previewImage(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        if (file.size > 10 * 1024 * 1024) {
-            showToast('❌ La imagen no debe superar 10MB', 'error');
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            document.getElementById('imagePreview').src = event.target.result;
-            document.getElementById('imagePreview').style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-    }
-
-    function handleImageUpload(e) {
-        e.preventDefault();
-        const productId = document.getElementById('imageProductSelect').value;
-        const imagePreview = document.getElementById('imagePreview');
-        const imageSrc = imagePreview.src;
-
-        if (!productId) {
-            showToast('⚠️ Selecciona un producto', 'warning');
-            return;
-        }
-
-        if (!imageSrc || imageSrc.startsWith('data:,')) {
-            showToast('⚠️ Selecciona una imagen válida', 'warning');
-            return;
-        }
-
-        const producto = productos.find(p => p.id == productId);
-        if (!producto) return;
-
-        producto.image = imageSrc;
-        saveProductos();
-        renderProducts();
-        renderPriceTable();
-        showToast('✅ Imagen actualizada correctamente', 'success');
-        resetImageForm();
-    }
-
-    function resetImageForm() {
-        document.getElementById('imageInput').value = '';
-        document.getElementById('imagePreview').src = '';
-        document.getElementById('imagePreview').style.display = 'none';
-        document.getElementById('imageProductSelect').value = '';
-    }
-
-    // ==================== QUICK CLOUDINARY URL HANDLER ====================
-    function handleQuickCloudinaryUrl(e) {
-        e.preventDefault();
-
-        const productId = parseInt(document.getElementById('quickImageProductSelect').value);
-        const cloudinaryUrl = document.getElementById('quickCloudinaryUrl').value.trim();
-
-        if (!productId || !cloudinaryUrl) {
-            showToast('⚠️ Selecciona un producto y pega la URL', 'warning');
-            return;
-        }
-
-        if (!cloudinaryUrl.startsWith('https://res.cloudinary.com/')) {
-            showToast('❌ URL no válida. Debe ser de res.cloudinary.com', 'error');
-            return;
-        }
-
-        const producto = productos.find(p => p.id === productId);
-        if (!producto) {
-            showToast('❌ Producto no encontrado', 'error');
-            return;
-        }
-
-        producto.image = cloudinaryUrl;
-        saveProductos();
-        renderProducts();
-        renderPriceTable();
-        renderImageProductSelect();
-
-        showToast('✅ Imagen asignada correctamente', 'success');
-
-        // Reset form
-        document.getElementById('quickImageProductSelect').value = '';
-        document.getElementById('quickCloudinaryUrl').value = '';
-        document.getElementById('quickUrlPreviewContainer').style.display = 'none';
-    }
-
-    function previewQuickCloudinaryUrl() {
-        const url = document.getElementById('quickCloudinaryUrl').value.trim();
-        if (!url) {
-            showToast('⚠️ Pega un enlace de Cloudinary primero', 'warning');
-            return;
-        }
-
-        if (!url.startsWith('https://res.cloudinary.com/')) {
-            showToast('❌ URL no válida. Debe ser de res.cloudinary.com', 'error');
-            return;
-        }
-
-        document.getElementById('quickUrlPreview').src = url;
-        document.getElementById('quickUrlPreviewContainer').style.display = 'block';
-        showToast('✅ Imagen cargada correctamente', 'success');
-    }
-
-    // ==================== IMAGE PRODUCT SELECT ====================
-    function renderImageProductSelect() {
-        const select = document.getElementById('imageProductSelect');
-        const quickSelect = document.getElementById('quickImageProductSelect');
-
-        const options = '<option value="">-- Selecciona un producto --</option>' +
-            productos.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-
-        if (select) select.innerHTML = options;
-        if (quickSelect) quickSelect.innerHTML = options;
-    }
-
-    // ==================== SETTINGS ====================
-    function handleSettingsSave(e) {
-        e.preventDefault();
-        showToast('✅ Configuración guardada correctamente', 'success');
-    }
-
-    // ==================== TOAST NOTIFICATIONS ====================
-    function showToast(message, type = 'info') {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.setAttribute('role', 'status');
-        toast.setAttribute('aria-live', 'polite');
-        toast.textContent = message;
-        document.body.appendChild(toast);
-
-        setTimeout(() => {
-            toast.style.animation = 'slideOutRight 0.3s ease-in forwards';
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
-    }
-
-    // ==================== KEYBOARD SHORTCUTS ====================
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeProductModal();
->>>>>>> main
-        }
-    </script>
+            <div class="form-group-admin" style="margin-top:1rem;">
+                <label>Productos / Detalle *</label>
+                <textarea id="orderDetail" placeholder="Ej: Camiseta Classic White x2, Talla M" required></textarea>
+            </div>
+            <div class="form-row" style="margin-top:1rem;">
+                <div class="form-group-admin">
+                    <label>Total (COP) *</label>
+                    <input type="number" id="orderTotal" placeholder="70000" required min="0">
+                </div>
+                <div class="form-group-admin">
+                    <label>Estado *</label>
+                    <select id="orderStatus" required>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="procesando">Procesando</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-buttons" style="margin-top:1.5rem;">
+                <button type="submit" class="btn-submit">Registrar Pedido</button>
+                <button type="button" class="btn-cancel-form" onclick="closeOrderModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FIN ZONA HTML -->
+
+<!-- ============================================================
+     ⚙️ ZONA JS — separar en admin.js
+     ============================================================ -->
+<script src="js/data/catalog.js"></script>
+<script src="js/shared/store.js"></script>
+<script src="js/admin/store.js"></script>
+<script src="js/admin/auth.js"></script>
+<script src="js/admin/navigation.js"></script>
+<script src="js/admin/toast.js"></script>
+<script src="js/admin/dashboard.js"></script>
+<script src="js/admin/products.js"></script>
+<script src="js/admin/prices.js"></script>
+<script src="js/admin/images.js"></script>
+<script src="js/admin/orders.js"></script>
+<script src="js/admin/settings.js"></script>
+<script src="js/admin/profit-lab.js"></script>
+<script src="js/admin/main.js"></script>
 </body>
 </html>
