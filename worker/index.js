@@ -46,7 +46,7 @@ export function limpiarAjustes(a) {
         return u;
     };
     return {
-        logo: enlace(a?.logo, 'logo'),
+        logo: /^img\/[\w.-]+$/.test(a?.logo) ? a.logo : enlace(a?.logo, 'logo'),
         colorAcento: /^#[0-9a-f]{6}$/i.test(a?.colorAcento) ? a.colorAcento : '#39ff14',
         videos: (Array.isArray(a?.videos) ? a.videos : []).slice(0, 8).map(v => enlace(v, 'video')).filter(Boolean),
         redes: Object.fromEntries(['instagram', 'tiktok', 'facebook', 'youtube'].map(r => [r, enlace(a?.redes?.[r], r)])),

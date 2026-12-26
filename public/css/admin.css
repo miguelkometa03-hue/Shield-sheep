@@ -1,14 +1,14 @@
 /* Diseño heredado de Z.ia-SheepShield */
 #view-admin{min-height:100vh;background:var(--negro)}
         .login-container{display:flex;height:100vh;background:linear-gradient(135deg,#000,#1a1a1a);position:relative;overflow:hidden}
-.login-box{position:relative;z-index:2;width:100%;max-width:450px;margin:auto;padding:3rem;background:rgba(18,18,18,.9);border:2px solid var(--oro);border-radius:15px;box-shadow:0 20px 60px rgba(57,255,20,.2);animation:fadeInUp .6s ease-out}
+.login-box{position:relative;z-index:2;width:100%;max-width:450px;margin:auto;padding:3rem;background:rgba(18,18,18,.9);border:2px solid var(--oro);border-radius:15px;box-shadow:0 20px 60px rgba(212,175,55,.2);animation:fadeInUp .6s ease-out}
 .login-header{text-align:center;margin-bottom:2.5rem}
 .login-header h1{font-family:'Cinzel',serif;font-size:2.2rem;color:var(--oro)}
 .login-icon{font-size:3rem;color:var(--oro);margin-bottom:1rem}
         .form-group{margin-bottom:1.8rem}
 .form-group label{display:block;margin-bottom:.8rem;color:var(--texto);font-weight:600;font-size:.95rem;text-transform:uppercase}
 .form-group input{width:100%;padding:1rem;background:rgba(255,255,255,.05);border:2px solid #333;border-radius:8px;color:var(--blanco);font-size:1rem;transition:var(--tr);font-family:inherit}
-.form-group input:focus{outline:none;border-color:var(--oro);box-shadow:0 0 20px rgba(57,255,20,.2)}
+.form-group input:focus{outline:none;border-color:var(--oro);box-shadow:0 0 20px rgba(212,175,55,.2)}
         .login-btn{width:100%;padding:1.1rem;background:var(--oro);color:var(--negro);border:2px solid var(--oro);border-radius:8px;font-weight:700;font-size:1rem;text-transform:uppercase;cursor:pointer;transition:var(--tr);font-family:inherit}
 .login-btn:hover:not(:disabled){background:transparent;color:var(--oro)}
 .login-btn:disabled{opacity:.4;cursor:not-allowed}
@@ -19,7 +19,7 @@
 .sidebar-logo h2{font-family:'Cinzel',serif;color:var(--oro)}
 .sidebar-menu{list-style:none}
 .sidebar-menu a{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;color:var(--muted);transition:var(--tr);border-left:3px solid transparent;cursor:pointer}
-.sidebar-menu a:hover,.sidebar-menu a.active{background:rgba(57,255,20,.1);color:var(--oro);border-left-color:var(--oro)}
+.sidebar-menu a:hover,.sidebar-menu a.active{background:rgba(212,175,55,.1);color:var(--oro);border-left-color:var(--oro)}
 .sidebar-menu i{font-size:1.1rem;width:22px}
         .main-content{margin-left:260px;flex:1;padding:2rem;min-width:0}
 .header-admin{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:2px solid #333}

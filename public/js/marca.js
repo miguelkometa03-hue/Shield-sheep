@@ -1,13 +1,11 @@
 // Logo, color, redes, videos y menú. Todo sale de data/ajustes.json.
 const RED = { instagram: 'fab fa-instagram', tiktok: 'fab fa-tiktok', facebook: 'fab fa-facebook', youtube: 'fab fa-youtube' };
 const enlaceSeguro = u => typeof u === 'string' && u.startsWith('https://');
+const logoValido = u => enlaceSeguro(u) || /^img\/[\w.-]+$/.test(u || '');
 
 function aplicarMarca(a) {
-    if (/^#[0-9a-f]{6}$/i.test(a.colorAcento || '')) document.documentElement.style.setProperty('--oro', a.colorAcento);
-    if (enlaceSeguro(a.logo)) $$('[data-logo]').forEach(el => {
-        const img = Object.assign(new Image(), { src: a.logo, alt: 'Shield Sheep', className: 'logo-img' });
-        img.onload = () => el.replaceChildren(img);
-    });
+    if (/^#[0-9a-f]{6}$/i.test(a.colorAcento || '')) document.documentElement.style.setProperty('--neon', a.colorAcento);
+    if (logoValido(a.logo)) $$('[data-logo]').forEach(img => img.src = a.logo);
     const redes = Object.entries(a.redes || {}).filter(([n, u]) => RED[n] && enlaceSeguro(u)).concat([['whatsapp', 'https://wa.me/' + WHATSAPP]]);
     $$('[data-redes]').forEach(c => c.innerHTML = redes.map(([n, u]) =>
         `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}"><i class="${RED[n] || 'fab fa-whatsapp'}"></i></a>`).join(''));

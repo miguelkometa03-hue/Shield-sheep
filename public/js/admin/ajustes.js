@@ -3,7 +3,7 @@ const REDES = ['instagram', 'tiktok', 'facebook', 'youtube'];
 
 function llenarAjustes() {
     $('#a-logo').value = AJUSTES.logo || '';
-    $('#a-color').value = AJUSTES.colorAcento || '#39ff14';
+    $('#a-color').value = AJUSTES.colorAcento || '#d4af37';
     $('#a-videos').value = (AJUSTES.videos || []).join('\n');
     REDES.forEach(r => $('#a-' + r).value = AJUSTES.redes?.[r] || '');
 }

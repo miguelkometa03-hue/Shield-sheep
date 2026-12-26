@@ -24,3 +24,14 @@
  .store-header .header-actions{display:contents}.store-header .search-bar{order:5;width:100%}.store-header .logo{font-size:1.05rem}
  .main-image-wrap img{max-height:52vh}
 }
+
+/* Paleta: rojo, negro, blanco y dorado. El verde es solo para comprar y elegir. */
+:root{--neon:#39ff14}
+.btn-add-cart,.btn-add-cart-main,.cart-btn,#pagar,.talla-opt.selected,.opcion.elegida,.toast.success{border:2px solid var(--neon)!important;box-shadow:0 0 10px var(--neon)}
+#cart-sidebar{border-left-color:var(--neon)}
+.toast.success{background:#000;color:#fff}
+.wa{background:var(--rojo);color:#fff;box-shadow:0 0 18px rgba(193,18,31,.7)}
+.logo{display:flex;align-items:center;gap:.5rem}.logo .logo-img{height:46px}
+.hero-logo{width:min(180px,42vw);height:auto;display:block;margin:0 auto 1rem}
+.intro .logo-img{height:auto;width:min(320px,75vw)}
+.hero-content{padding:2rem 1.2rem}
