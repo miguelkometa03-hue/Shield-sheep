@@ -1,22 +1,33 @@
-// API del admin: valida el catálogo y abre un pull request en GitHub.
-// Secretos (se configuran en Cloudflare, nunca en el repo): ADMIN_PASSWORD, GITHUB_TOKEN.
+// @ts-nocheck
+// Valida el catálogo y abre un pull request. Solo para administradores.
+// Secreto GITHUB_TOKEN: se configura en Supabase, nunca en el repositorio.
 const RUTA = 'public/data/productos.json';
 const RUTA_AJUSTES = 'public/data/ajustes.json';
 const CATEGORIAS = ['camisetas', 'sudaderas', 'gorras', 'accesorios'];
+const env = {
+    GITHUB_REPO: 'miguelkometa03-hue/Shield-sheep',
+    GITHUB_BASE: 'main',
+    GITHUB_TOKEN: Deno.env.get('GITHUB_TOKEN'),
+};
+const CORS = {
+    'access-control-allow-origin': '*',
+    'access-control-allow-headers': 'authorization, apikey, content-type',
+    'access-control-allow-methods': 'POST, OPTIONS',
+};
+const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...CORS, 'content-type': 'application/json' } });
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-
-async function claveCorrecta(dada, real) {
-    if (!real || typeof dada !== 'string') return false;
-    const h = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
-    const [a, b] = await Promise.all([h(dada), h(real)]);
-    return a.reduce((d, x, i) => d | (x ^ b[i]), 0) === 0;
+// La base de datos solo devuelve la fila de admins a su propio usuario.
+async function esAdmin(autorizacion) {
+    const r = await fetch(`${Deno.env.get('SUPABASE_URL')}/rest/v1/admins?select=user_id`, {
+        headers: { apikey: Deno.env.get('SUPABASE_ANON_KEY'), authorization: autorizacion },
+    });
+    return r.ok && (await r.json()).length === 1;
 }
 
 const texto = (v, max) => String(v ?? '').trim().slice(0, max);
 const entero = v => Number.isInteger(v) && v >= 0 && v <= 100_000_000;
 
-export function limpiar(lista) {
+function limpiar(lista) {
     if (!Array.isArray(lista) || !lista.length || lista.length > 200) throw new Error('El catálogo debe tener entre 1 y 200 productos');
     const ids = new Set();
     return lista.map(p => {
@@ -39,7 +50,7 @@ export function limpiar(lista) {
     });
 }
 
-export function limpiarAjustes(a) {
+function limpiarAjustes(a) {
     const enlace = (v, donde) => {
         const u = texto(v, 500);
         if (u && !/^https:\/\/[^\s"'<>]+$/.test(u)) throw new Error(`El enlace debe empezar por https: ${donde}`);
@@ -80,23 +91,15 @@ async function abrirPR(env, archivos, mensaje) {
     return pr.html_url;
 }
 
-export default {
-    async fetch(request, env) {
-        const { pathname } = new URL(request.url);
-        if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-        if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
-        if (!env.ADMIN_PASSWORD) return json({ error: 'Falta configurar ADMIN_PASSWORD en Cloudflare' }, 503);
-        const cuerpo = await request.json().catch(() => null);
-        if (!await claveCorrecta(cuerpo?.clave, env.ADMIN_PASSWORD)) return json({ error: 'Contraseña incorrecta' }, 401);
-        if (pathname === '/api/entrar') return json({ ok: true });
-        if (pathname !== '/api/publicar') return json({ error: 'No existe' }, 404);
-        if (!env.GITHUB_TOKEN) return json({ error: 'Falta configurar GITHUB_TOKEN en Cloudflare' }, 503);
-        let archivos;
-        try { archivos = [[RUTA, limpiar(cuerpo.productos)], [RUTA_AJUSTES, limpiarAjustes(cuerpo.ajustes)]]; } catch (e) { return json({ error: e.message }, 400); }
-        try {
-            return json({ url: await abrirPR(env, archivos, texto(cuerpo.mensaje, 100) || 'Actualiza la tienda') });
-        } catch (e) {
-            return json({ error: e.message }, 502);
-        }
-    },
-};
+Deno.serve(async request => {
+    if (request.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+    if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
+    if (!await esAdmin(request.headers.get('authorization') || '')) return json({ error: 'No tienes permiso de administrador' }, 403);
+    if (!env.GITHUB_TOKEN) return json({ error: 'Falta configurar GITHUB_TOKEN en Supabase' }, 503);
+    const cuerpo = await request.json().catch(() => null);
+    let archivos;
+    try { archivos = [[RUTA, limpiar(cuerpo?.productos)], [RUTA_AJUSTES, limpiarAjustes(cuerpo?.ajustes)]]; }
+    catch (e) { return json({ error: e.message }, 400); }
+    try { return json({ url: await abrirPR(env, archivos, texto(cuerpo.mensaje, 100) || 'Actualiza la tienda') }); }
+    catch (e) { return json({ error: e.message }, 502); }
+});

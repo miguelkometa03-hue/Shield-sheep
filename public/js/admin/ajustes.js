@@ -10,9 +10,7 @@ function llenarAjustes() {
 
 async function cargarAjustes() {
     AJUSTES_PUBLICADOS = await (await fetch('data/ajustes.json', { cache: 'no-cache' })).json();
-    let borrador = null;
-    try { borrador = JSON.parse(localStorage.getItem('ss_ajustes')); } catch {}
-    AJUSTES = borrador || structuredClone(AJUSTES_PUBLICADOS);
+    AJUSTES = structuredClone(AJUSTES_PUBLICADOS);
     llenarAjustes();
 }
 
@@ -23,6 +21,6 @@ $('#section-ajustes').addEventListener('input', () => {
         videos: $('#a-videos').value.split('\n').map(v => v.trim()).filter(Boolean),
         redes: Object.fromEntries(REDES.map(r => [r, $('#a-' + r).value.trim()])),
     };
-    try { localStorage.setItem('ss_ajustes', JSON.stringify(AJUSTES)); } catch {}
     pintarLista();
+    guardarEnLaNube();
 });

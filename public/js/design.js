@@ -36,6 +36,7 @@ function iniciarDiseno() {
         const faltan = [['prenda', 'talla'], ['simbolo', 'color'], []][paso].filter(c => !eleccion[c]);
         if (faltan.length) return aviso('Falta elegir: ' + faltan.join(', '), 'warning');
         if (paso < 2) { paso++; return mostrar(); }
+        registrarPedido({ tipo: 'personalizado', cliente: $('#nombre').value.slice(0, 80), detalle: `${eleccion.prenda} ${eleccion.talla}, ${eleccion.simbolo}, ${eleccion.color}. ${$('#idea').value}`.slice(0, 2000) });
         whatsapp(`Pedido personalizado\nNombre: ${$('#nombre').value}\nPrenda: ${eleccion.prenda}\nTalla: ${eleccion.talla}\nSímbolo: ${eleccion.simbolo}\nColor: ${eleccion.color}\nIdea: ${$('#idea').value || 'Sin notas'}`);
     });
     mostrar();

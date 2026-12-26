@@ -4,16 +4,14 @@ let editando = null;
 const CAMPOS = ['nombre', 'precio', 'stock', 'categoria', 'etiqueta', 'descripcion', 'imagen'];
 
 function guardarBorrador() {
-    try { localStorage.setItem('ss_borrador', JSON.stringify(PRODUCTOS)); } catch {}
     pintarLista();
+    guardarEnLaNube();
 }
 
 async function cargarCatalogo() {
     const r = await fetch('data/productos.json', { cache: 'no-cache' });
     PUBLICADOS = await r.json();
-    let borrador = null;
-    try { borrador = JSON.parse(localStorage.getItem('ss_borrador')); } catch {}
-    PRODUCTOS = borrador || structuredClone(PUBLICADOS);
+    PRODUCTOS = structuredClone(PUBLICADOS);
     pintarLista();
 }
 

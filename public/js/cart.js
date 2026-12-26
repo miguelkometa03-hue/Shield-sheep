@@ -54,6 +54,7 @@ function iniciarCarrito() {
         if (!carrito.length) return aviso('El carrito está vacío', 'warning');
         let total = 0;
         const lineas = carrito.map(l => { total += l.precio * l.cantidad; return `• ${l.nombre} | Talla: ${l.talla} | x${l.cantidad} = ${dinero(l.precio * l.cantidad)}`; });
+        registrarPedido({ tipo: 'carrito', detalle: lineas.join('\n'), total });
         whatsapp(`¡Hola Shield Sheep!\n\nQuiero comprar:\n${lineas.join('\n')}\n\nTOTAL: ${dinero(total)}`);
     });
     pintarCarrito();
