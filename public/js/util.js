@@ -20,3 +20,9 @@ function aviso(texto, tipo = 'success') {
     document.body.appendChild(t);
     setTimeout(() => t.remove(), 3000);
 }
+
+function descargar(blob, nombre) {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nombre });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
