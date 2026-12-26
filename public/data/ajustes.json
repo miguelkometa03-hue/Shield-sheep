@@ -1,0 +1,15 @@
+{
+  "logo": "img/logo-dorado.png",
+  "colorAcento": "#39ff14",
+  "videos": [
+    "https://assets.mixkit.co/videos/349/349-720.mp4",
+    "https://assets.mixkit.co/videos/3628/3628-720.mp4",
+    "https://assets.mixkit.co/videos/4855/4855-720.mp4"
+  ],
+  "redes": {
+    "instagram": "https://instagram.com/sheepshield",
+    "tiktok": "https://tiktok.com/@sheepshield",
+    "facebook": "",
+    "youtube": ""
+  }
+}

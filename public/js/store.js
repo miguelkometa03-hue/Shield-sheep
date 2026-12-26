@@ -32,15 +32,24 @@ function revelar(el = document) {
     $$('.revela', el).forEach(n => ver.observe(n));
 }
 
+const plano = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+function filtrar() {
+    const q = plano($('#buscar').value);
+    pintarProductos(PRODUCTOS.filter(p => plano(`${p.nombre} ${p.descripcion} ${p.categoria} ${p.simboloNombre}`).includes(q)));
+}
+
+function filtrarCategoria(e) {
+    const c = e.target.closest('[data-categoria]');
+    if (!c) return;
+    $('#buscar').value = c.dataset.categoria;
+    filtrar();
+}
+
 function iniciarTienda() {
-    $('#buscar').addEventListener('input', e => {
-        const q = e.target.value.trim().toLowerCase();
-        pintarProductos(PRODUCTOS.filter(p => `${p.nombre} ${p.descripcion} ${p.categoria}`.toLowerCase().includes(q)));
+    $('#buscar').addEventListener('input', () => {
+        if (!location.hash.startsWith('#tienda')) location.hash = '#tienda';
+        filtrar();
     });
-    $('#categorias').addEventListener('click', e => {
-        const c = e.target.closest('[data-categoria]');
-        if (!c) return;
-        $('#buscar').value = c.dataset.categoria;
-        $('#buscar').dispatchEvent(new Event('input'));
-    });
+    $('#categorias').addEventListener('click', filtrarCategoria);
 }

@@ -1,6 +1,7 @@
 // API del admin: valida el catálogo y abre un pull request en GitHub.
 // Secretos (se configuran en Cloudflare, nunca en el repo): ADMIN_PASSWORD, GITHUB_TOKEN.
 const RUTA = 'public/data/productos.json';
+const RUTA_AJUSTES = 'public/data/ajustes.json';
 const CATEGORIAS = ['camisetas', 'sudaderas', 'gorras', 'accesorios'];
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -38,6 +39,20 @@ export function limpiar(lista) {
     });
 }
 
+export function limpiarAjustes(a) {
+    const enlace = (v, donde) => {
+        const u = texto(v, 500);
+        if (u && !/^https:\/\/[^\s"'<>]+$/.test(u)) throw new Error(`El enlace debe empezar por https: ${donde}`);
+        return u;
+    };
+    return {
+        logo: /^img\/[\w.-]+$/.test(a?.logo) ? a.logo : enlace(a?.logo, 'logo'),
+        colorAcento: /^#[0-9a-f]{6}$/i.test(a?.colorAcento) ? a.colorAcento : '#39ff14',
+        videos: (Array.isArray(a?.videos) ? a.videos : []).slice(0, 8).map(v => enlace(v, 'video')).filter(Boolean),
+        redes: Object.fromEntries(['instagram', 'tiktok', 'facebook', 'youtube'].map(r => [r, enlace(a?.redes?.[r], r)])),
+    };
+}
+
 const base64 = t => { let s = ''; for (const b of new TextEncoder().encode(t)) s += String.fromCharCode(b); return btoa(s); };
 
 async function github(env, ruta, opciones = {}) {
@@ -49,13 +64,19 @@ async function github(env, ruta, opciones = {}) {
     return r.json();
 }
 
-async function abrirPR(env, productos, mensaje) {
-    const rama = `admin/catalogo-${Date.now()}`;
+async function abrirPR(env, archivos, mensaje) {
     const base = await github(env, `/git/ref/heads/${env.GITHUB_BASE}`);
-    const actual = await github(env, `/contents/${RUTA}?ref=${base.object.sha}`);
+    const cambios = [];
+    for (const [ruta, datos] of archivos) {
+        const actual = await github(env, `/contents/${ruta}?ref=${base.object.sha}`);
+        const nuevo = base64(JSON.stringify(datos, null, 2) + '\n');
+        if (actual.content?.replace(/\n/g, '') !== nuevo) cambios.push({ ruta, sha: actual.sha, content: nuevo });
+    }
+    if (!cambios.length) throw new Error('No hay cambios respecto a lo publicado');
+    const rama = `admin/cambios-${Date.now()}`;
     await github(env, '/git/refs', { method: 'POST', body: JSON.stringify({ ref: `refs/heads/${rama}`, sha: base.object.sha }) });
-    await github(env, `/contents/${RUTA}`, { method: 'PUT', body: JSON.stringify({ message: mensaje, branch: rama, sha: actual.sha, content: base64(JSON.stringify(productos, null, 2) + '\n') }) });
-    const pr = await github(env, '/pulls', { method: 'POST', body: JSON.stringify({ title: mensaje, head: rama, base: env.GITHUB_BASE, body: 'Cambios de catálogo enviados desde el panel administrativo.' }) });
+    for (const c of cambios) await github(env, `/contents/${c.ruta}`, { method: 'PUT', body: JSON.stringify({ message: mensaje, branch: rama, sha: c.sha, content: c.content }) });
+    const pr = await github(env, '/pulls', { method: 'POST', body: JSON.stringify({ title: mensaje, head: rama, base: env.GITHUB_BASE, body: 'Cambios enviados desde el panel administrativo.' }) });
     return pr.html_url;
 }
 
@@ -70,10 +91,10 @@ export default {
         if (pathname === '/api/entrar') return json({ ok: true });
         if (pathname !== '/api/publicar') return json({ error: 'No existe' }, 404);
         if (!env.GITHUB_TOKEN) return json({ error: 'Falta configurar GITHUB_TOKEN en Cloudflare' }, 503);
-        let productos;
-        try { productos = limpiar(cuerpo.productos); } catch (e) { return json({ error: e.message }, 400); }
+        let archivos;
+        try { archivos = [[RUTA, limpiar(cuerpo.productos)], [RUTA_AJUSTES, limpiarAjustes(cuerpo.ajustes)]]; } catch (e) { return json({ error: e.message }, 400); }
         try {
-            return json({ url: await abrirPR(env, productos, texto(cuerpo.mensaje, 100) || 'Actualiza el catálogo') });
+            return json({ url: await abrirPR(env, archivos, texto(cuerpo.mensaje, 100) || 'Actualiza la tienda') });
         } catch (e) {
             return json({ error: e.message }, 502);
         }

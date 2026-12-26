@@ -23,7 +23,7 @@ function pintarLista() {
             <div class="product-details"><h3>${esc(p.nombre)}</h3><div class="product-price-admin">${dinero(p.precio)}</div>
             <div class="product-meta">${esc(p.categoria)} · stock ${p.stock}</div>
             <div class="product-actions"><button class="btn-edit" data-editar="${p.id}">Editar</button><button class="btn-delete" data-borrar="${p.id}">Eliminar</button></div></div></div>`).join('');
-    const cambiado = JSON.stringify(PRODUCTOS) !== JSON.stringify(PUBLICADOS);
+    const cambiado = JSON.stringify(PRODUCTOS) !== JSON.stringify(PUBLICADOS) || JSON.stringify(AJUSTES) !== JSON.stringify(AJUSTES_PUBLICADOS);
     $('#resumen').textContent = cambiado ? 'Tienes cambios sin publicar.' : 'No hay cambios pendientes.';
     $('#publicar').disabled = !cambiado;
 }
