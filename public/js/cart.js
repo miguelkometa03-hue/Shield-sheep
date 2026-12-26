@@ -50,12 +50,15 @@ function iniciarCarrito() {
         const b = e.target.closest('[data-quitar]');
         if (b) { carrito.splice(+b.dataset.quitar, 1); guardarCarrito(); }
     });
-    $('#pagar').addEventListener('click', () => {
+    $('#envio').addEventListener('submit', e => {
+        e.preventDefault();
         if (!carrito.length) return aviso('El carrito está vacío', 'warning');
         let total = 0;
         const lineas = carrito.map(l => { total += l.precio * l.cantidad; return `• ${l.nombre} | Talla: ${l.talla} | x${l.cantidad} = ${dinero(l.precio * l.cantidad)}`; });
-        registrarPedido({ tipo: 'carrito', detalle: lineas.join('\n'), total });
-        whatsapp(`¡Hola Shield Sheep!\n\nQuiero comprar:\n${lineas.join('\n')}\n\nTOTAL: ${dinero(total)}`);
+        const nombre = $('#e-nombre').value.trim();
+        const entrega = `${$('#e-ciudad').value.trim()}, ${$('#e-direccion').value.trim()}`;
+        registrarPedido({ tipo: 'carrito', cliente: nombre, detalle: `${lineas.join('\n')}\nEntrega: ${entrega}`, total });
+        whatsapp(`¡Hola Shield Sheep!\n\nQuiero comprar:\n${lineas.join('\n')}\n\nProductos: ${dinero(total)}\nEnvío: lo asumo yo (por confirmar)\n\nNombre: ${nombre}\nEntrega: ${entrega}`);
     });
     pintarCarrito();
 }
