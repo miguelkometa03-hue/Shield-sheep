@@ -3,16 +3,27 @@ iniciarPublicar();
 
 $('#entrar').addEventListener('submit', async e => {
     e.preventDefault();
-    clave = $('#clave').value;
     try {
-        await api('entrar');
+        sesion = await supa('/auth/v1/token?grant_type=password', { metodo: 'POST', datos: { email: $('#correo').value, password: $('#clave').value } });
+        const admin = await supa('/rest/v1/admins?select=user_id');
+        if (!admin.length) throw new Error('Esta cuenta no es de administrador');
         await cargarAjustes();
         await cargarCatalogo();
+        const [borrador] = await supa('/rest/v1/borradores?id=eq.1');
+        if (borrador) {
+            PRODUCTOS = borrador.productos;
+            AJUSTES = borrador.ajustes;
+            llenarAjustes();
+            pintarLista();
+        }
+        await cargarPedidos();
+        $('#clave').value = '';
         $('#acceso').style.display = 'none';
         $('#panel').classList.add('active');
         calcularRentabilidad();
     } catch (err) {
-        aviso(err.message, 'error');
+        sesion = null;
+        aviso(err.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos' : err.message, 'error');
     }
 });
 

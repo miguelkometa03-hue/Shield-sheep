@@ -1,19 +1,18 @@
 # Shield Sheep
 
-Tienda estática (`public/`) y una API pequeña (`worker/`) en Cloudflare Workers.
+Tienda estática en `public/`, publicada con GitHub Pages. Datos y acceso en Supabase.
 
-## Cómo se publica un cambio de catálogo
-1. Entrar a `/admin.html`, editar productos (quedan como borrador en el navegador).
-2. En **Publicar**, enviar el pull request.
-3. Revisarlo y aprobarlo en GitHub. Con el repositorio conectado al Worker, Cloudflare vuelve a desplegar.
+## Publicar el sitio (una sola vez)
+En GitHub: **Settings → Pages → Source: GitHub Actions**. Cada cambio en `main` se publica solo.
 
-Las imágenes no se suben al repositorio: se usan enlaces `https` (Cloudinary o Cloudflare).
+## Administrador (una sola vez)
+1. En Supabase: **Authentication → Users → Add user → Create new user** (correo y contraseña nueva).
+2. Dar permiso de administrador a ese usuario (tabla `admins`, columna `user_id`).
+3. En Supabase: **Edge Functions → Secrets**, crear `GITHUB_TOKEN`: token *fine-grained* solo para este
+   repositorio, con `Contents` y `Pull requests` en lectura y escritura.
 
-## Configuración en Cloudflare (una sola vez)
-- Conectar el Worker `sheepshield01` a este repositorio, rama `main`.
-- Secreto `ADMIN_PASSWORD`: una contraseña nueva y larga.
-- Secreto `GITHUB_TOKEN`: token *fine-grained* limitado a este repositorio, con permisos
-  `Contents: Read and write` y `Pull requests: Read and write`.
+## Instalar en el celular
+Abrir el sitio y elegir **Instalar app** (menú) o, en iPhone, Compartir → Añadir a inicio.
 
 ## Probar en local
-`npx wrangler dev` (los secretos locales van en `.dev.vars`, que no se sube).
+`python3 -m http.server -d public 8000`

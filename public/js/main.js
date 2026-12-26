@@ -23,3 +23,11 @@ async function iniciar() {
     navegar();
 }
 iniciar();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    const boton = $('#instalar');
+    boton.hidden = false;
+    boton.onclick = () => { e.prompt(); boton.hidden = true; };
+});

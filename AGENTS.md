@@ -6,12 +6,12 @@
 
 ## 🏗️ Estructura del proyecto
 
-Sitio estático sin paso de compilación, más una API en Cloudflare Workers. Ver README.md.
+Sitio estático sin paso de compilación, publicado con GitHub Pages, con datos en Supabase. Ver README.md.
 
 - `public/`: único contenido que se publica (`index.html`, `admin.html`).
 - `public/css/`, `public/js/`: estilos y lógica separados por función; `js/admin/` es el panel.
 - `public/data/productos.json`: única fuente del catálogo.
-- `worker/index.js`: valida el catálogo y abre el pull request.
+- `supabase/`: tablas y la función que abre el pull request.
 - `docs/guia-ui-ux.md`: guía de diseño de referencia.
 
 ---
@@ -35,7 +35,7 @@ Para mantener la integridad "Pro Max" del sistema, sigue estas reglas:
 
 1.  **Refactorización**: Nunca dupliques lógica. Si una función se usa en `index` y `admin`, muévela a `public/js/util.js`.
 2.  **Estilos**: Usa variables CSS (`--oro`, `--rojo`) para mantener la coherencia.
-3.  **Seguridad**: La contraseña y el token son secretos de Cloudflare. Nunca se escriben en el repositorio.
+3.  **Seguridad**: La contraseña la gestiona Supabase Auth y el token es un secreto de Supabase. Nunca se escriben en el repositorio.
 4.  **Imágenes**: Siempre verifica que los enlaces de `public/data/productos.json` sean `https` y carguen.
 
 ---
