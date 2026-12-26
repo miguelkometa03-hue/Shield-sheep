@@ -7,10 +7,14 @@ async function subirFoto(archivo) {
     lienzo.height = Math.round(imagen.height * escala);
     lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
     const blob = await new Promise(listo => lienzo.toBlob(listo, 'image/jpeg', .85));
-    const nombre = `${Date.now()}.jpg`;
+    return guardarEnCubo(blob, 'jpg');
+}
+
+async function guardarEnCubo(blob, extension) {
+    const nombre = `${Date.now()}.${extension}`;
     const r = await fetch(`${SUPABASE_URL}/storage/v1/object/fotos/${nombre}`, {
         method: 'POST',
-        headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${sesion.access_token}`, 'content-type': 'image/jpeg' },
+        headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${sesion.access_token}`, 'content-type': blob.type },
         body: blob,
     });
     if (!r.ok) throw new Error('No se pudo subir la foto');
