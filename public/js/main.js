@@ -14,7 +14,8 @@ async function iniciar() {
     aplicarMarca(ajustes);
     iniciarMenu();
     intro();
-    pintarProductos();
+    mostrarLinea('fe');
+    crearEditor($('#editorCliente'), [{ texto: 'Enviar por WhatsApp', hacer: enviarDiseno }]);
     revelar();
     addEventListener('hashchange', navegar);
     addEventListener('resize', moverPildora);

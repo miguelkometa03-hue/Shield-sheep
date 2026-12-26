@@ -4,10 +4,11 @@ let vistaActual = null;
 
 function leerRuta() {
     const [vista, id] = location.hash.slice(1).split('/');
-    return RUTAS[vista] ? { vista, id: +id } : { vista: 'inicio' };
+    return RUTAS[vista] ? { vista, id: +id, sub: id } : { vista: 'inicio' };
 }
 
-function mostrarVista({ vista, id }) {
+function mostrarVista({ vista, id, sub }) {
+    if (vista === 'tienda') mostrarLinea(sub);
     if (vista === 'producto' && !pintarDetalle(id)) return location.replace('#tienda');
     $$('[data-view]').forEach(v => v.classList.toggle('active-view', v.dataset.view === vista));
     const tab = vista === 'producto' ? 'tienda' : vista;
@@ -31,7 +32,7 @@ function navegar() {
     turno.forEach(clearTimeout); turno = [];
     const telon = $('#telon');
     telon.classList.remove('activo', 'atras');
-    if (vistaActual === null || sinMovimiento() || document.activeElement === $('#buscar')) mostrarVista(ruta);
+    if (vistaActual === null || vistaActual === ruta.vista || sinMovimiento() || document.activeElement === $('#buscar')) mostrarVista(ruta);
     else {
         $('span', telon).textContent = RUTAS[ruta.vista];
         void telon.offsetWidth; // reinicia la animación

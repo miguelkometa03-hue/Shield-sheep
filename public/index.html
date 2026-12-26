@@ -12,7 +12,7 @@
 <title>Shield Sheep | Wear Your Faith</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/store.css"><link rel="stylesheet" href="css/product.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/store.css"><link rel="stylesheet" href="css/product.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/marca.css"><link rel="stylesheet" href="css/editor.css">
 </head>
 <body>
 <div class="telon" id="telon" aria-hidden="true"><span></span></div>
@@ -32,7 +32,7 @@
 <div class="intro" id="intro" hidden><div><img class="logo-img" src="img/logo-blanco.png" alt="Shield Sheep"><p>Wear Your Faith</p></div></div>
 <div class="velo-menu" id="veloMenu"></div>
 <aside class="menu" id="menu" aria-label="Menú">
-  <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#disena">Diseña tu prenda</a><a href="#socios">Socios</a>
+  <a href="#inicio">Inicio</a><a href="#tienda">Ropa de fe</a><a href="#tienda/judaica">Judaica</a><a href="#tienda/secular">Secular</a><a href="#disena">Diseña tu prenda</a><a href="#socios">Socios</a>
   <h4>Categorías</h4><div id="menuCategorias"></div>
   <button type="button" class="btn" id="instalar" hidden>Instalar app</button>
   <a href="admin.html">Administrar tienda</a>
@@ -44,11 +44,12 @@
   <div class="hero"><div class="fondo" id="fondo" aria-hidden="true"></div><div class="hero-letras" aria-hidden="true"><span>א</span><span>ש</span><span>ל</span><span>י</span></div>
     <div class="hero-content"><img class="hero-logo" data-logo src="img/logo-dorado.png" alt=""><h1>SHIELD SHEEP</h1><p>Wear Your Faith</p><p class="hero-subtitle">Ropa Premium Personalizada basada en Símbolos Hebreos y de Fe Antigua</p>
     <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap"><a href="#tienda" class="btn"><i class="fas fa-shopping-bag"></i> Ver Colección</a><a href="#disena" class="btn btn-secondary">Diseña la tuya</a></div></div></div>
-  <section><div class="container"><h2 class="section-title">Nuestras Categorías</h2><p class="section-subtitle">Explora nuestra selección de productos diseñados con fe y calidad</p><div class="categories-grid" id="categorias"></div></div></section>
+  <section><div class="container"><h2 class="section-title">Nuestras Secciones</h2><p class="section-subtitle">Explora nuestra selección de productos diseñados con fe y calidad</p><div class="categories-grid" id="categorias"></div></div></section>
   <div class="cta-section"><h2>¿Listo para Expresar Tu Fe?</h2><p>Personaliza tu propia prenda hoy</p><a href="#disena" class="btn btn-secondary">Comenzar Ahora</a></div>
 </div>
 
-<div class="view" data-view="tienda"><section><div class="container"><h2 class="section-title">Nuestra Armadura</h2><p class="section-subtitle">Productos seleccionados con cuidado para reflejar tu fe</p>
+<div class="view" data-view="tienda"><section><div class="container"><h2 class="section-title" id="lineaTitulo">Nuestra Armadura</h2><p class="section-subtitle" id="lineaTexto"></p>
+  <nav class="lineas" id="lineas" aria-label="Secciones de la tienda"></nav>
   <div class="products-grid" id="productos"></div></div></section></div>
 
 <div class="view" data-view="producto"><div id="detalle"></div></div>
@@ -59,7 +60,9 @@
     <div class="paso"><h3>2. Elige tu símbolo</h3><div class="opciones" data-campo="simbolo"></div><h3>Color de la prenda</h3><div class="opciones" data-campo="color"></div></div>
     <div class="paso"><h3>3. Cuéntanos tu idea</h3><div class="form-group"><label for="nombre">Tu nombre</label><input id="nombre" required></div><div class="form-group"><label for="idea">Idea o instrucciones</label><input id="idea" placeholder="Posición del diseño, colores, texto..."></div></div>
     <div style="display:flex;justify-content:space-between;gap:1rem"><button type="button" class="btn btn-secondary" id="atras">Atrás</button><button type="submit" class="btn" id="siguiente">Siguiente</button></div>
-  </form></div></section></div>
+  </form>
+  <h3 class="section-title" style="font-size:1.6rem;margin-top:4rem">Editor de diseño</h3><p class="section-subtitle">Sube tu imagen, crea tu logo y guárdalo</p>
+  <div id="editorCliente"></div></div></section></div>
 
 <div class="view" data-view="socios"><section><div class="container"><h2 class="section-title">¿Quieres ser nuestro socio?</h2><p class="section-subtitle">Ropa con identidad de fe, símbolos hebreos e historia en cada prenda</p>
   <div class="categories-grid">
@@ -89,6 +92,6 @@
   </form>
   <button class="btn-submit" id="pagar" type="submit" form="envio"><i class="fab fa-whatsapp"></i> Finalizar por WhatsApp</button>
 </aside>
-<script src="js/util.js"></script><script src="js/supabase.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/product.js"></script><script src="js/design.js"></script><script src="js/marca.js"></script><script src="js/router.js"></script><script src="js/main.js"></script>
+<script src="js/util.js"></script><script src="js/supabase.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/product.js"></script><script src="js/editor.js"></script><script src="js/design.js"></script><script src="js/marca.js"></script><script src="js/router.js"></script><script src="js/main.js"></script>
 </body>
 </html>

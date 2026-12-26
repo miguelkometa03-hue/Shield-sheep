@@ -3,7 +3,7 @@
 // Secreto GITHUB_TOKEN: se configura en Supabase, nunca en el repositorio.
 const RUTA = 'public/data/productos.json';
 const RUTA_AJUSTES = 'public/data/ajustes.json';
-const CATEGORIAS = ['camisetas', 'sudaderas', 'gorras', 'accesorios'];
+const LINEAS = ['fe', 'judaica', 'secular'];
 const env = {
     GITHUB_REPO: 'miguelkometa03-hue/Shield-sheep',
     GITHUB_BASE: 'main',
@@ -37,11 +37,13 @@ function limpiar(lista) {
         if (!Number.isInteger(p.id) || p.id < 1 || ids.has(p.id)) throw new Error(`Id inválido o repetido: ${donde}`);
         ids.add(p.id);
         if (!entero(p.precio) || !entero(p.stock)) throw new Error(`Precio o stock inválido: ${donde}`);
-        if (!CATEGORIAS.includes(p.categoria)) throw new Error(`Categoría inválida: ${donde}`);
+        const categoria = texto(p.categoria, 30).toLowerCase();
+        if (!categoria) throw new Error(`Falta la categoría: ${donde}`);
         const imagen = texto(p.imagen, 500);
         if (!/^https:\/\/[^\s"'<>]+$/.test(imagen)) throw new Error(`La imagen debe ser un enlace https: ${donde}`);
         return {
-            id: p.id, nombre, precio: p.precio, stock: p.stock, categoria: p.categoria,
+            id: p.id, nombre, precio: p.precio, stock: p.stock, categoria, linea: LINEAS.includes(p.linea) ? p.linea : 'fe',
+            tallas: (Array.isArray(p.tallas) ? p.tallas : []).slice(0, 20).map(t => texto(t, 20)).filter(Boolean),
             etiqueta: texto(p.etiqueta, 20), descripcion: texto(p.descripcion, 400), imagen,
             historia: (Array.isArray(p.historia) ? p.historia : []).slice(0, 10).map(t => texto(t, 1500)),
             cita: texto(p.cita, 400), simbolo: texto(p.simbolo, 8), simboloNombre: texto(p.simboloNombre, 80),

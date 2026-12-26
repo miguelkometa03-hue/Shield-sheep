@@ -20,7 +20,9 @@
       "Gramaje": "220 g/m²",
       "Impresión": "Serigrafía 4 tintas",
       "Corte": "Regular fit"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   },
   {
     "id": 2,
@@ -42,7 +44,9 @@
       "Gramaje": "200 g/m²",
       "Impresión": "Serigrafía dorada",
       "Corte": "Cuello en V"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   },
   {
     "id": 3,
@@ -64,7 +68,9 @@
       "Gramaje": "320 g/m²",
       "Impresión": "Bordado metálico",
       "Corte": "Oversized"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   },
   {
     "id": 4,
@@ -86,7 +92,9 @@
       "Estructura": "6 paneles",
       "Impresión": "Bordado computarizado",
       "Cierre": "Ajustable dorado"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   },
   {
     "id": 5,
@@ -108,7 +116,9 @@
       "Gramaje": "280 g/m²",
       "Impresión": "Bordado",
       "Corte": "Jogger fit"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   },
   {
     "id": 6,
@@ -130,6 +140,8 @@
       "Gramaje": "Exterior 120 g/m²",
       "Impresión": "Bordado y serigrafía",
       "Corte": "Regular con capucha"
-    }
+    },
+    "linea": "fe",
+    "tallas": []
   }
 ]

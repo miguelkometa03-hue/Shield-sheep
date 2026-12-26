@@ -1,6 +1,6 @@
 // Guarda la tienda completa al instalar. Primero la red y, sin conexión, la copia.
-const CACHE = 'shield-sheep-v2';
-const ARCHIVOS = ["./", "admin.html", "css/admin.css", "css/animations.css", "css/base.css", "css/cart.css", "css/marca.css", "css/product.css", "css/store.css", "data/ajustes.json", "data/productos.json", "img/icono-192.png", "img/icono-512.png", "img/logo-blanco.png", "img/logo-dorado.png", "index.html", "js/admin/ajustes.js", "js/admin/fotos.js", "js/admin/main.js", "js/admin/pedidos.js", "js/admin/productos.js", "js/admin/publicar.js", "js/admin/rentabilidad.js", "js/cart.js", "js/design.js", "js/main.js", "js/marca.js", "js/product.js", "js/router.js", "js/store.js", "js/supabase.js", "js/util.js", "manifest.webmanifest"];
+const CACHE = 'shield-sheep-v3';
+const ARCHIVOS = ["./", "admin.html", "css/admin.css", "css/animations.css", "css/base.css", "css/cart.css", "css/editor.css", "css/marca.css", "css/product.css", "css/store.css", "data/ajustes.json", "data/productos.json", "img/icono-192.png", "img/icono-512.png", "img/logo-blanco.png", "img/logo-dorado.png", "index.html", "js/admin/ajustes.js", "js/admin/fotos.js", "js/admin/main.js", "js/admin/pedidos.js", "js/admin/productos.js", "js/admin/publicar.js", "js/admin/rentabilidad.js", "js/cart.js", "js/design.js", "js/editor.js", "js/main.js", "js/marca.js", "js/product.js", "js/router.js", "js/store.js", "js/supabase.js", "js/util.js", "manifest.webmanifest"];
 const FOTOS = ['res.cloudinary.com', 'ewrrbkprdhpsvstjzvve.supabase.co'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {

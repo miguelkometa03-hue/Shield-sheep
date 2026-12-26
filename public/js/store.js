@@ -15,14 +15,30 @@ function pintarProductos(lista = PRODUCTOS) {
     revelar($('#productos'));
 }
 
+const LINEAS = {
+    fe: { nombre: 'Ropa de fe', titulo: 'Nuestra Armadura', texto: 'Productos seleccionados con cuidado para reflejar tu fe', icono: 'ש' },
+    judaica: { nombre: 'Judaica', titulo: 'Judaica', texto: 'Talit, shofar, tzitzit y otros objetos', icono: '✡' },
+    secular: { nombre: 'Secular', titulo: 'Colección Secular', texto: 'Ropa sin mensaje religioso', icono: '★' },
+};
+let lineaActual = 'fe';
+const lineaDe = p => p.linea || 'fe';
+
 function pintarCategorias() {
-    const cats = [...new Set(PRODUCTOS.map(p => p.categoria))];
-    $('#categorias').innerHTML = cats.map(c => `
-        <a class="category-card revela" href="#tienda" data-categoria="${esc(c)}">
-            <img src="${esc(PRODUCTOS.find(p => p.categoria === c).imagen)}" alt="" loading="lazy">
-            <div class="category-info"><h3>${esc(titulo(c))}</h3><p>Explorar colección</p></div>
-        </a>`).join('');
+    $('#categorias').innerHTML = Object.entries(LINEAS).map(([id, l]) => {
+        const muestra = PRODUCTOS.find(p => lineaDe(p) === id);
+        return `<a class="category-card revela ${muestra ? '' : 'sin-foto'}" href="#tienda/${id}">
+            ${muestra ? `<img src="${esc(muestra.imagen)}" alt="" loading="lazy">` : `<span aria-hidden="true">${l.icono}</span>`}
+            <div class="category-info"><h3>${l.nombre}</h3><p>${l.texto}</p></div></a>`;
+    }).join('');
     revelar($('#categorias'));
+}
+
+function mostrarLinea(id) {
+    lineaActual = LINEAS[id] ? id : 'fe';
+    $('#lineaTitulo').textContent = LINEAS[lineaActual].titulo;
+    $('#lineaTexto').textContent = LINEAS[lineaActual].texto;
+    $('#lineas').innerHTML = Object.entries(LINEAS).map(([i, l]) => `<a href="#tienda/${i}" ${i === lineaActual ? 'aria-current="page"' : ''}>${l.icono} ${l.nombre}</a>`).join('');
+    filtrar();
 }
 
 function revelar(el = document) {
@@ -36,7 +52,11 @@ const plano = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').to
 
 function filtrar() {
     const q = plano($('#buscar').value);
-    pintarProductos(PRODUCTOS.filter(p => plano(`${p.nombre} ${p.descripcion} ${p.categoria} ${p.simboloNombre}`).includes(q)));
+    const lista = q
+        ? PRODUCTOS.filter(p => plano(`${p.nombre} ${p.descripcion} ${p.categoria} ${p.simboloNombre} ${LINEAS[lineaDe(p)]?.nombre}`).includes(q))
+        : PRODUCTOS.filter(p => lineaDe(p) === lineaActual);
+    pintarProductos(lista);
+    if (!q && !lista.length) $('#productos').innerHTML = `<p style="text-align:center;grid-column:1/-1;color:var(--muted)">Muy pronto. <a style="color:var(--oro)" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, pregunto por la sección ' + LINEAS[lineaActual].nombre)}">Pregúntanos por WhatsApp</a></p>`;
 }
 
 function filtrarCategoria(e) {
@@ -51,5 +71,4 @@ function iniciarTienda() {
         if (!location.hash.startsWith('#tienda')) location.hash = '#tienda';
         filtrar();
     });
-    $('#categorias').addEventListener('click', filtrarCategoria);
 }

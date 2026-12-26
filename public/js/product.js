@@ -3,18 +3,18 @@ const TALLAS = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
 function pintarDetalle(id) {
     const p = PRODUCTOS.find(x => x.id === id);
     if (!p) return false;
-    const tallas = ['gorras', 'accesorios'].includes(p.categoria) ? ['Única'] : TALLAS;
+    const tallas = p.tallas?.length ? p.tallas : ['camisetas', 'sudaderas', 'chaquetas'].includes(p.categoria) ? TALLAS : ['Única'];
     $('#detalle').innerHTML = `
     <div class="product-layout">
         <div class="gallery-col"><div class="main-image-wrap"><img id="foto" src="${esc(p.imagen)}" alt="${esc(p.nombre)}">${p.etiqueta ? `<span class="product-badge">${esc(p.etiqueta)}</span>` : ''}</div></div>
         <div class="info-col">
-            <p><a href="#tienda" style="color:var(--oro)">‹ Volver a la tienda</a></p>
+            <p><a href="#tienda/${esc(p.linea || 'fe')}" style="color:var(--oro)">‹ Volver a la tienda</a></p>
             <span class="product-category-tag">${esc(p.categoria)}</span>
             <h1 class="product-title">${esc(p.nombre)}</h1>
             <span class="price-main">${dinero(p.precio)}</span>
             <p style="margin:1.5rem 0">${esc(p.descripcion)}</p>
             <p>Selecciona tu talla</p>
-            <div class="talla-grid">${tallas.map(t => `<button class="talla-opt" type="button">${t}</button>`).join('')}</div>
+            <div class="talla-grid">${tallas.map(t => `<button class="talla-opt" type="button">${esc(t)}</button>`).join('')}</div>
             <div style="display:flex;gap:1rem;flex-wrap:wrap">
                 <div class="qty-ctrl"><button class="qty-btn" data-paso="-1" aria-label="Menos">−</button><input class="qty-num" id="cantidad" value="1" readonly aria-label="Cantidad"><button class="qty-btn" data-paso="1" aria-label="Más">+</button></div>
                 <button class="btn-add-cart-main" id="anadir" ${p.stock > 0 ? '' : 'disabled'}>${p.stock > 0 ? 'Añadir al carrito' : 'Agotado'}</button>
