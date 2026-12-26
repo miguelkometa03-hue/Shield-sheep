@@ -42,13 +42,3 @@ function iniciarDiseno() {
     mostrar();
 }
 
-// Editor libre: la imagen se queda en el dispositivo; al enviar se comparte o se descarga para adjuntarla.
-async function enviarDiseno(blob) {
-    const archivo = new File([blob], 'mi-diseno.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [archivo] })) {
-        return navigator.share({ files: [archivo], text: 'Hola Shield Sheep, este es mi diseño. Quiero cotizarlo.' }).catch(() => {});
-    }
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'mi-diseno.png' });
-    document.body.appendChild(a); a.click(); a.remove();
-    whatsapp('Hola Shield Sheep, quiero cotizar mi diseño. Adjunto la imagen mi-diseno.png.');
-}
