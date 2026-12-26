@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://ewrrbkprdhpsvstjzvve.supabase.co; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Shield Sheep | Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -196,9 +197,9 @@
   <form id="formulario"><div class="form-group-admin"><label for="f-nombre">Nombre</label><input type="text" id="f-nombre" required></div><div class="form-row"><div class="form-group-admin"><label for="f-precio">Precio (COP)</label><input type="number" id="f-precio" required min="0" step="1"></div><div class="form-group-admin"><label for="f-stock">Stock</label><input type="number" id="f-stock" required min="0" step="1"></div></div>
     <div class="form-group-admin"><label for="f-categoria">Categoría</label><select id="f-categoria"><option>camisetas</option><option>sudaderas</option><option>gorras</option><option>accesorios</option></select></div>
     <div class="form-group-admin"><label for="f-etiqueta">Etiqueta</label><input type="text" id="f-etiqueta" maxlength="20"></div><div class="form-group-admin"><label for="f-descripcion">Descripción</label><textarea id="f-descripcion" rows="3"></textarea></div>
-    <div class="form-group-admin"><label for="f-imagen">Enlace de la imagen (Cloudinary o Cloudflare)</label><input type="url" id="f-imagen" required pattern="https://.*"></div>
+    <div class="form-group-admin"><label for="f-foto">Subir foto desde el dispositivo</label><input type="file" id="f-foto" accept="image/jpeg,image/png,image/webp"><label for="f-imagen">Enlace de la imagen (Cloudinary o Cloudflare)</label><input type="url" id="f-imagen" required pattern="https://.*"></div>
     <div style="display:flex;gap:1rem;margin-top:1.5rem"><button class="btn-submit">Guardar en borrador</button><button type="button" class="btn btn-secondary" id="cancelar">Cancelar</button></div>
   </form></div></div>
-<script src="js/util.js"></script><script src="js/supabase.js"></script><script src="js/admin/productos.js"></script><script src="js/admin/rentabilidad.js"></script><script src="js/admin/ajustes.js"></script><script src="js/admin/pedidos.js"></script><script src="js/admin/publicar.js"></script><script src="js/admin/main.js"></script>
+<script src="js/util.js"></script><script src="js/supabase.js"></script><script src="js/admin/productos.js"></script><script src="js/admin/rentabilidad.js"></script><script src="js/admin/ajustes.js"></script><script src="js/admin/pedidos.js"></script><script src="js/admin/fotos.js"></script><script src="js/admin/publicar.js"></script><script src="js/admin/main.js"></script>
 </body>
 </html>
