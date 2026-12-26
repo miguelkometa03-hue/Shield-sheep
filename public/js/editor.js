@@ -71,6 +71,7 @@ function crearEditor(raiz, acciones = []) {
     const c = n => $(`[data-c="${n}"]`, raiz);
     const imagenes = new Map();
     const inicial = () => ({ prenda: 'camiseta', material: 'algodon', tela: '#111111', entrada: 'aparecer', vida: 'vibrar', movimiento: 'quieta', capas: [] });
+    let nitidez = 1; // escala de exportación: las sombras no siguen la transformación del lienzo
     let e = inicial(), sel = null, pasado = [], futuro = [], reproduciendo = false, cuadro = 0, inicio = 0;
     try { const g0 = JSON.parse(localStorage.getItem('ss_editor')); if (g0?.capas) e = { ...e, ...g0, capas: g0.capas.filter(x => x.tipo !== 'imagen') }; } catch {}
 
@@ -185,8 +186,8 @@ function crearEditor(raiz, acciones = []) {
             k.save();
             k.translate(0, n * 16);
             k.globalAlpha = p * capa.opacidad * (n ? .5 / n : 1);
-            if (!n && capa.brillo) { k.shadowColor = capa.colorBrillo; k.shadowBlur = capa.brillo; contenido(k, capa, faseOnda); }
-            if (!n && capa.sombra) { k.shadowColor = 'rgba(0,0,0,.8)'; k.shadowBlur = capa.sombra; k.shadowOffsetX = k.shadowOffsetY = capa.sombra / 2; }
+            if (!n && capa.brillo) { k.shadowColor = capa.colorBrillo; k.shadowBlur = capa.brillo * nitidez; contenido(k, capa, faseOnda); }
+            if (!n && capa.sombra) { k.shadowColor = 'rgba(0,0,0,.8)'; k.shadowBlur = capa.sombra * nitidez; k.shadowOffsetX = k.shadowOffsetY = capa.sombra * nitidez / 2; }
             contenido(k, capa, faseOnda);
             k.restore();
         }
@@ -302,10 +303,13 @@ function crearEditor(raiz, acciones = []) {
 
     const png = (conPrenda, lado = LADO) => new Promise(listo => {
         reproducir(false);
-        pintar({ marco: false, conPrenda });
         const salida = Object.assign(document.createElement('canvas'), { width: lado, height: lado });
-        salida.getContext('2d').drawImage(lienzo, 0, 0, lado, lado);
-        pintar();
+        const k = salida.getContext('2d');
+        nitidez = lado / LADO;
+        k.scale(nitidez, nitidez);
+        if (conPrenda) prenda(k);
+        e.capas.forEach((capa, i) => pintarCapa(k, capa, i, 1, 0));
+        nitidez = 1;
         salida.toBlob(listo, 'image/png');
     });
 
